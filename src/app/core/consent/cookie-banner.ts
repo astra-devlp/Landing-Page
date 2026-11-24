@@ -10,7 +10,7 @@ import { ConsentService } from './consent.service';
   template: `
     @if (consent.bannerOpen()) {
       <section
-        class="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl border border-outline-variant bg-surface-container-low p-5 shadow-2xl motion-safe:animate-rise sm:bottom-6 md:p-6"
+        class="fixed inset-x-3 bottom-20 z-[60] rounded-2xl border border-outline-variant bg-surface-container-low p-4 shadow-2xl motion-safe:animate-rise sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md lg:bottom-6"
         role="dialog"
         aria-modal="false"
         aria-labelledby="cookie-banner-title"
@@ -31,16 +31,16 @@ import { ConsentService } from './consent.service';
             copy().cookieMore
           }}</a>
         </p>
-        <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
+        <div class="mt-3 flex flex-row gap-2">
           <button
-            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface px-5 py-2 font-body-sm text-body-sm font-semibold text-on-surface transition hover:border-accent/50 hover:text-primary"
+            class="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg border border-outline-variant bg-surface px-4 py-2 font-body-sm text-body-sm font-semibold text-on-surface transition hover:border-accent/50 hover:text-primary"
             type="button"
             (click)="consent.rejectOptional()"
           >
             {{ copy().cookieReject }}
           </button>
           <button
-            class="btn-brand inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2 font-body-sm text-body-sm font-semibold"
+            class="btn-brand inline-flex min-h-10 flex-1 items-center justify-center rounded-lg px-4 py-2 font-body-sm text-body-sm font-semibold"
             type="button"
             (click)="consent.acceptAll()"
           >

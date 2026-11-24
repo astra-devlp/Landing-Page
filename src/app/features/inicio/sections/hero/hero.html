@@ -16,17 +16,11 @@
     class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-margin-mobile pt-10 pb-16 md:px-margin-tablet xl:grid-cols-[minmax(0,1fr)_minmax(0,640px)] xl:gap-16 xl:px-margin xl:pt-14 xl:pb-24"
   >
     <div class="flex flex-col items-start motion-safe:animate-rise">
-      <p
-        class="mb-6 inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-3.5 py-1.5 font-body-sm text-body-sm font-semibold text-on-surface"
-      >
-        <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-        {{ i18n.copy().hero.eyebrow }}
-      </p>
       <h1
         class="mb-6 max-w-[16ch] font-display text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.04em] text-primary sm:text-[3.5rem] xl:text-[4.25rem]"
       >
         {{ i18n.copy().hero.title }}
-        <span class="text-shimmer">{{ i18n.copy().hero.highlight }}</span>
+        <span class="text-accent">{{ i18n.copy().hero.highlight }}</span>
       </h1>
 
       <p class="mb-8 max-w-[34rem] font-body-lg text-body-lg text-on-surface-variant">
@@ -55,15 +49,10 @@
         </a>
       </div>
 
-      <ul class="flex flex-col gap-3 font-body-md text-body-md text-on-surface">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 font-body-md text-body-md text-on-surface-variant">
         @for (item of i18n.copy().hero.trust; track item.text) {
-          <li class="flex items-center gap-3">
-            <span
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-container-high text-accent"
-              aria-hidden="true"
-            >
-              <span class="material-symbols-outlined text-[20px]">{{ item.icon }}</span>
-            </span>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">{{ item.icon }}</span>
             {{ item.text }}
           </li>
         }
@@ -75,11 +64,11 @@
       [attr.aria-label]="i18n.copy().hero.chat.demo.label"
     >
       <div
-        class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-0"
+        class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:gap-0"
         aria-hidden="true"
       >
         <div
-          class="w-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low sm:w-[300px] sm:shrink-0"
+          class="w-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low sm:w-[280px] sm:shrink-0"
         >
           <div class="flex items-center gap-3 border-b border-outline-variant px-4 py-3">
             <span
@@ -136,7 +125,7 @@
           </div>
         </div>
 
-        <div class="flex flex-col items-center gap-1 text-center text-accent sm:w-24 sm:shrink-0">
+        <div class="flex flex-col items-center gap-1 px-2 text-center text-accent sm:w-[104px] sm:shrink-0 sm:self-center">
           <span class="sm:hidden"
             ><span class="material-symbols-outlined rotate-90 text-[22px]">sync_alt</span></span
           >
