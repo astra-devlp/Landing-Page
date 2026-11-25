@@ -2,109 +2,67 @@
 @let steps = process.steps;
 <section
   id="proceso"
-  class="relative w-full overflow-hidden border-t border-outline-variant py-20 lg:py-28"
+  class="relative w-full overflow-hidden border-t border-outline-variant py-16 lg:py-24"
 >
-  <div
-    class="pointer-events-none absolute -bottom-40 left-1/2 -z-10 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-group-automate/10 blur-[140px]"
-    aria-hidden="true"
-  ></div>
-
   <div class="mx-auto max-w-[1440px] px-margin-mobile md:px-margin-tablet lg:px-margin">
-    <div class="mb-14 grid grid-cols-1 items-end gap-6 lg:mb-20 lg:grid-cols-12" appReveal>
-      <div class="lg:col-span-7">
-        <p class="mb-4 font-body-md text-body-md font-semibold text-accent">
-          {{ process.eyebrow }}
-        </p>
-        <h2 class="section-title max-w-[20ch]">{{ process.title }}</h2>
-      </div>
-      <p class="section-lede lg:col-span-5 lg:justify-self-end">{{ process.intro }}</p>
-    </div>
-
-    <div #timeline class="relative">
-      <!-- Track: horizontal on desktop, vertical on mobile. Fills when the section scrolls in. -->
-      <div
-        class="absolute top-0 bottom-0 left-7 w-0.5 rounded-full bg-outline-variant lg:top-7 lg:right-[12.5%] lg:bottom-auto lg:left-[12.5%] lg:h-0.5 lg:w-auto"
-        aria-hidden="true"
-      >
-        <div
-          class="h-full w-full origin-top rounded-full bg-gradient-to-b from-brand-solid via-accent to-group-automate transition-transform ease-out lg:origin-left lg:bg-gradient-to-r"
-          [style.transition-duration.ms]="stepDelay * steps.length"
-          [class]="started() ? 'scale-100' : 'scale-y-0 lg:scale-y-100 lg:scale-x-0'"
-        ></div>
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="flex flex-col items-start self-start lg:sticky lg:top-28 lg:col-span-4">
+        <h2 class="section-title mb-5">{{ process.title }}</h2>
+        <p class="section-lede mb-8">{{ process.intro }}</p>
+        <a
+          class="btn-brand btn-shine inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 font-body-md text-body-md font-semibold"
+          [href]="i18n.copy().whatsapp.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-whatsapp-icon [size]="20" />
+          {{ process.cta }}
+        </a>
       </div>
 
-      <ol class="relative grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-8">
+      <ol class="relative lg:col-span-8">
+        <!-- Rail that fills as the section scrolls in -->
+        <span
+          class="absolute top-0 bottom-0 left-0 w-0.5 rounded-full bg-outline-variant"
+          aria-hidden="true"
+        >
+          <span
+            class="block h-full w-full origin-top rounded-full bg-accent transition-transform ease-out"
+            [style.transition-duration.ms]="stepDelay * steps.length"
+            [class]="started() ? 'scale-y-100' : 'scale-y-0'"
+          ></span>
+        </span>
         @for (step of steps; track step.title; let i = $index) {
-          <li class="group relative flex gap-6 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
-            <!-- Node -->
-            <div class="relative z-10 shrink-0 lg:mb-8">
-              <span
-                class="absolute inset-0 rounded-full bg-accent/40 blur-md transition-opacity duration-700"
-                [class.opacity-0]="!started()"
-                [style.transition-delay.ms]="i * stepDelay"
-                aria-hidden="true"
-              ></span>
-              <span
-                class="relative flex h-14 w-14 items-center justify-center rounded-full border-2 transition-all duration-700"
-                [class]="
-                  started()
-                    ? 'border-transparent bg-gradient-to-br from-brand-solid to-group-automate text-white scale-100'
-                    : 'border-outline-variant bg-surface text-outline scale-90'
-                "
-                [style.transition-delay.ms]="i * stepDelay"
-                aria-hidden="true"
+          <li
+            class="grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-3 border-t border-outline-variant py-8 pl-6 first:border-t-0 first:pt-0 sm:grid-cols-[6rem_1fr_13rem] sm:gap-x-6 lg:pl-10"
+          >
+            <span
+              class="font-display text-[3rem] leading-none font-semibold tabular-nums transition-colors duration-700 sm:text-[4.5rem]"
+              [class]="started() ? 'text-primary' : 'text-outline-variant'"
+              [style.transition-delay.ms]="i * stepDelay"
+              aria-hidden="true"
+            >
+              {{ i + 1 }}
+            </span>
+            <div>
+              <h3 class="mb-2 font-display text-[1.5rem] leading-snug font-semibold text-primary">
+                {{ step.title }}
+              </h3>
+              <p class="max-w-[34rem] font-body-md text-body-md text-on-surface-variant">
+                {{ step.description }}
+              </p>
+            </div>
+            <p
+              class="col-start-2 flex items-start gap-2 font-body-sm text-body-sm font-semibold text-group-manage sm:col-start-3 sm:pt-2"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+                >check_circle</span
               >
-                <span class="material-symbols-outlined text-[26px]">{{ step.icon }}</span>
-              </span>
-            </div>
-
-            <!-- Card -->
-            <div class="flex-1 lg:w-full" appReveal [revealDelay]="i * 120">
-              <div class="spotlight-card h-full p-6 lg:p-7" appSpotlight>
-                <p
-                  class="mb-3 font-body-sm text-body-sm font-semibold tracking-wide text-accent uppercase"
-                >
-                  {{ stepLabel[i18n.lang()] }} {{ i + 1 }}
-                </p>
-                <h3
-                  class="mb-3 font-display text-[1.375rem] leading-snug font-semibold text-primary"
-                >
-                  {{ step.title }}
-                </h3>
-                <p class="mb-5 font-body-md text-body-md text-on-surface-variant">
-                  {{ step.description }}
-                </p>
-                <p
-                  class="inline-flex items-center gap-1.5 rounded-full border border-group-manage/40 bg-group-manage/10 px-3 py-1 font-body-sm text-body-sm font-semibold text-group-manage"
-                >
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true"
-                    >check_circle</span
-                  >
-                  {{ step.deliverable }}
-                </p>
-              </div>
-            </div>
+              {{ step.deliverable }}
+            </p>
           </li>
         }
       </ol>
-    </div>
-
-    <div
-      class="mt-14 flex flex-col items-start gap-5 rounded-2xl border border-outline-variant bg-surface-container-low p-6 sm:flex-row sm:items-center sm:justify-between lg:mt-20 lg:p-8"
-      appReveal
-    >
-      <p class="max-w-[40rem] font-display text-[1.25rem] leading-snug font-semibold text-primary">
-        {{ i18n.copy().finalCta.body }}
-      </p>
-      <a
-        class="btn-brand btn-shine inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg px-6 py-3 font-body-md text-body-md font-semibold"
-        [href]="i18n.copy().whatsapp.href"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <app-whatsapp-icon [size]="20" />
-        {{ process.cta }}
-      </a>
     </div>
   </div>
 </section>
