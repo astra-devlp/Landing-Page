@@ -1,7 +1,7 @@
 @let copy = i18n.copy().showcase;
 <section
   id="productos"
-  class="relative w-full overflow-hidden border-t border-outline-variant py-20 lg:py-28"
+  class="relative w-full overflow-hidden border-t border-outline-variant py-16 lg:py-12"
 >
   <div
     class="pointer-events-none absolute top-1/4 right-0 -z-10 h-[32rem] w-[48rem] rounded-full bg-brand-solid/15 blur-[140px]"
@@ -13,10 +13,10 @@
   ></div>
 
   <div class="mx-auto max-w-[1440px] px-margin-mobile md:px-margin-tablet lg:px-margin">
-    <div class="mx-auto mb-12 max-w-3xl text-center lg:mb-16">
-      <p class="mb-4 font-body-md text-body-md font-semibold text-accent">{{ copy.eyebrow }}</p>
+    <div class="mx-auto mb-10 text-center lg:mb-8">
+      <p class="mb-2 font-body-md text-body-md font-semibold text-accent">{{ copy.eyebrow }}</p>
       <h2 class="section-title">{{ copy.title }}</h2>
-      <p class="section-lede mx-auto mt-5">{{ copy.intro }}</p>
+      <p class="section-lede mx-auto mt-3">{{ copy.intro }}</p>
     </div>
 
     <div
@@ -28,7 +28,7 @@
     >
       <!-- Stacked deck of screenshots -->
       <div
-        class="relative order-1 aspect-[16/11] touch-pan-y outline-none select-none lg:order-2 lg:col-span-7"
+        class="relative order-1 aspect-[16/11] lg:aspect-[16/9] touch-pan-y outline-none select-none lg:order-2 lg:col-span-7"
         role="region"
         aria-roledescription="carousel"
         [attr.aria-label]="copy.title"
@@ -72,7 +72,7 @@
       <div class="order-2 lg:order-1 lg:col-span-5" data-product-detail aria-live="polite">
         @for (slide of [current()]; track index()) {
           <div class="motion-safe:animate-rise">
-            <div class="mb-6 flex items-center gap-4">
+            <div class="mb-4 flex items-center gap-4">
               <span
                 class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-solid to-group-automate text-white shadow-lg shadow-brand-solid/30"
                 aria-hidden="true"
@@ -92,7 +92,7 @@
             <p class="mb-6 font-body-lg text-body-lg text-on-surface-variant">
               {{ slide.description }}
             </p>
-            <ul class="mb-8 flex flex-col gap-3">
+            <ul class="mb-6 flex flex-col gap-2.5">
               @for (feature of slide.features; track feature) {
                 <li class="flex items-start gap-3 font-body-md text-body-md text-on-surface">
                   <span
@@ -139,7 +139,7 @@
 
     <!-- Every product at a glance; the active one shows how long until the next -->
     <div
-      class="-mx-margin-mobile mt-12 flex snap-x gap-3 overflow-x-auto px-margin-mobile pb-2 md:mx-0 md:px-0 lg:mt-16 lg:grid lg:grid-cols-7 lg:overflow-visible"
+      class="-mx-margin-mobile mt-10 flex snap-x gap-x-6 overflow-x-auto border-b border-outline-variant px-margin-mobile md:mx-0 md:px-0 lg:mt-8 lg:grid lg:grid-cols-7 lg:gap-x-3 lg:overflow-visible"
       role="tablist"
       [attr.aria-label]="copy.title"
     >
@@ -148,11 +148,11 @@
           type="button"
           role="tab"
           data-product-tab
-          class="relative flex min-w-[11rem] shrink-0 snap-start items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-colors duration-300 lg:min-w-0"
+          class="relative -mb-px inline-flex min-h-14 shrink-0 snap-start items-center gap-2 border-b-2 px-1 text-left whitespace-nowrap transition-colors duration-300 lg:min-w-0 lg:whitespace-normal"
           [class]="
             i === index()
-              ? 'border-accent/60 bg-surface-container-low text-primary'
-              : 'border-outline-variant text-on-surface-variant hover:border-outline hover:text-primary'
+              ? 'border-accent/30 text-primary'
+              : 'border-transparent text-on-surface-variant hover:text-primary'
           "
           [attr.aria-selected]="i === index()"
           (click)="go(i)"
@@ -167,12 +167,15 @@
             slide.title
           }}</span>
           @if (i === index()) {
-            <span
-              class="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent motion-safe:animate-grow"
-              [style.--grow-duration]="autoplayMs + 'ms'"
-              [style.animation-play-state]="paused() ? 'paused' : 'running'"
-              aria-hidden="true"
-            ></span>
+            @for (run of [cycle()]; track run) {
+              <span
+                class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-accent motion-safe:animate-grow"
+                [style.animation-duration]="autoplayMs + 'ms'"
+                [style.animation-play-state]="stopped() ? 'paused' : 'running'"
+                (animationend)="next()"
+                aria-hidden="true"
+              ></span>
+            }
           }
         </button>
       }

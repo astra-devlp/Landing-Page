@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { whatsappUrl } from '../../../../shared/utils/whatsapp';
 import { WhatsappIcon } from '../../../../shared/ui/whatsapp-icon/whatsapp-icon';
@@ -26,6 +26,11 @@ export class Showcase {
 
   protected readonly index = signal(0);
   protected readonly paused = signal(false);
+  /** Bumped on every change so the progress bar restarts, even on the same tab. */
+  protected readonly cycle = signal(0);
+  private readonly hidden = signal(false);
+  /** The progress bar stops while the visitor hovers the deck or the tab is in the background. */
+  protected readonly stopped = computed(() => this.paused() || this.hidden());
   protected readonly slides = computed(() => this.i18n.copy().showcase.slides);
   protected readonly current = computed(() => this.slides()[this.index()]);
   /** WhatsApp link that already names the product on screen. */
@@ -35,29 +40,13 @@ export class Showcase {
 
   private readonly reduced =
     typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  private hidden = false;
   private startX: number | null = null;
-  private elapsed = 0;
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      if (this.reduced) {
-        this.paused.set(true);
-        return;
-      }
-      const tick = 100;
-      const timer = setInterval(() => {
-        if (this.paused() || this.hidden) {
-          return;
-        }
-        this.elapsed += tick;
-        if (this.elapsed >= AUTOPLAY_MS) {
-          this.next();
-        }
-      }, tick);
-      destroyRef.onDestroy(() => clearInterval(timer));
-    });
+    // Without animation the progress bar never ends, so autoplay stays off.
+    if (this.reduced) {
+      this.paused.set(true);
+    }
   }
 
   /** How many places slide i sits behind the active one (0 = on top). */
@@ -90,7 +79,7 @@ export class Showcase {
   protected go(i: number): void {
     const n = this.slides().length;
     this.index.set((i + n) % n);
-    this.elapsed = 0;
+    this.cycle.update((value) => value + 1);
   }
 
   protected next(): void {
@@ -125,6 +114,6 @@ export class Showcase {
   }
 
   protected onVisibility(): void {
-    this.hidden = document.visibilityState === 'hidden';
+    this.hidden.set(document.visibilityState === 'hidden');
   }
 }
