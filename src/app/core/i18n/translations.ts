@@ -5,11 +5,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
   es: {
     title: 'AstraDev — Empresa de desarrollo de software e inteligencia artificial',
     nav: [
-      { label: 'Soluciones', fragment: 'servicios' },
+      { label: 'Servicios', fragment: 'servicios' },
       { label: 'Productos', fragment: 'productos' },
-      { label: 'Empresa', fragment: 'empresa' },
+      { label: 'Nosotros', fragment: 'empresa' },
       { label: 'IA', fragment: 'ia' },
-      { label: 'Clientes', fragment: 'proyectos' },
       { label: 'Proceso', fragment: 'proceso' },
       { label: 'Contacto', fragment: 'contacto' },
     ],
@@ -55,9 +54,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
     hero: {
       eyebrow: 'Empresa de desarrollo de software',
-      title: 'Software que hace crecer',
-      highlight: 'tu empresa.',
-      body: 'En AstraDev diseñamos, desarrollamos y mantenemos sistemas POS, ERP, CRM, bots de WhatsApp con inteligencia artificial y plataformas a la medida. Tecnología lista para operar tu negocio, con el respaldo de un equipo que responde.',
+      title: 'Hacemos el software que tu negocio usa',
+      highlight: 'todos los días',
+      body: 'Sistemas POS, ERP y CRM, bots de WhatsApp con IA, páginas web y plataformas a la medida. Los diseñamos, los lanzamos y los mantenemos nosotros.',
+      catalogTitle: 'Lo que hacemos',
       ctaPrimary: 'Solicitar cotización',
       ctaSecondary: 'Ver soluciones',
       trust: [
@@ -338,20 +338,6 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
             },
           ],
         },
-      ],
-    },
-    marquee: {
-      features: [
-        'Facturación electrónica',
-        'Inventario en tiempo real',
-        'Pagos en línea',
-        'Reportes y dashboards',
-        'Multi-sucursal',
-        'IA generativa',
-        'WhatsApp Business',
-        'Agenda y reservas',
-        'Apps web y móviles',
-        'Integraciones a la medida',
       ],
     },
     showcase: {
@@ -1061,9 +1047,9 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
     footer: {
       blurb:
-        'Software a la medida e inteligencia artificial para negocios reales. Ideas que construyen futuro.',
-      explore: 'Explorar',
-      solutions: 'Soluciones',
+        'Diseñamos, lanzamos y mantenemos software para negocios: POS, bots de WhatsApp con IA, web y sistemas a la medida.',
+      solutions: 'Servicios',
+      company: 'Empresa',
       contact: 'Contacto',
       rights: 'Todos los derechos reservados.',
       proposal: 'Cotizar por WhatsApp',
@@ -1091,11 +1077,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
   en: {
     title: 'AstraDev — Software Development and Artificial Intelligence Company',
     nav: [
-      { label: 'Solutions', fragment: 'servicios' },
+      { label: 'Services', fragment: 'servicios' },
       { label: 'Products', fragment: 'productos' },
-      { label: 'Company', fragment: 'empresa' },
+      { label: 'About us', fragment: 'empresa' },
       { label: 'AI', fragment: 'ia' },
-      { label: 'Clients', fragment: 'proyectos' },
       { label: 'Process', fragment: 'proceso' },
       { label: 'Contact', fragment: 'contacto' },
     ],
@@ -1140,9 +1125,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
     hero: {
       eyebrow: 'Software development company',
-      title: 'Software that helps',
-      highlight: 'your company grow.',
-      body: 'At AstraDev we design, build and maintain POS systems, ERPs, CRMs, AI-powered WhatsApp bots and custom platforms. Technology ready to run your business, backed by a team that answers.',
+      title: 'We build the software your business uses',
+      highlight: 'every day',
+      body: 'POS, ERP and CRM systems, AI WhatsApp bots, websites and custom platforms. We design them, launch them and keep them running.',
+      catalogTitle: 'What we build',
       ctaPrimary: 'Request a quote',
       ctaSecondary: 'See solutions',
       trust: [
@@ -1422,20 +1408,6 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
             },
           ],
         },
-      ],
-    },
-    marquee: {
-      features: [
-        'E-invoicing',
-        'Real-time inventory',
-        'Online payments',
-        'Reports and dashboards',
-        'Multi-branch',
-        'Generative AI',
-        'WhatsApp Business',
-        'Bookings and scheduling',
-        'Web and mobile apps',
-        'Custom integrations',
       ],
     },
     showcase: {
@@ -2135,9 +2107,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       },
     },
     footer: {
-      blurb: 'Custom software and AI for real businesses. Ideas that build the future.',
-      explore: 'Explore',
-      solutions: 'Solutions',
+      blurb:
+        'We design, launch and maintain software for businesses: POS, AI WhatsApp bots, web and custom systems.',
+      solutions: 'Services',
+      company: 'Company',
       contact: 'Contact',
       rights: 'All rights reserved.',
       proposal: 'Get a quote on WhatsApp',
@@ -2166,11 +2139,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
   pt: {
     title: 'AstraDev — Empresa de desenvolvimento de software e inteligência artificial',
     nav: [
-      { label: 'Soluções', fragment: 'servicios' },
+      { label: 'Serviços', fragment: 'servicios' },
       { label: 'Produtos', fragment: 'productos' },
-      { label: 'Empresa', fragment: 'empresa' },
+      { label: 'Sobre nós', fragment: 'empresa' },
       { label: 'IA', fragment: 'ia' },
-      { label: 'Clientes', fragment: 'proyectos' },
       { label: 'Processo', fragment: 'proceso' },
       { label: 'Contato', fragment: 'contacto' },
     ],
@@ -2215,9 +2187,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
     hero: {
       eyebrow: 'Empresa de desenvolvimento de software',
-      title: 'Software que faz crescer',
-      highlight: 'a sua empresa.',
-      body: 'Na AstraDev projetamos, desenvolvemos e mantemos sistemas PDV, ERP, CRM, bots de WhatsApp com inteligência artificial e plataformas sob medida. Tecnologia pronta para operar o seu negócio, com o respaldo de uma equipe que responde.',
+      title: 'Fazemos o software que o seu negócio usa',
+      highlight: 'todos os dias',
+      catalogTitle: 'O que fazemos',
+      body: 'Sistemas PDV, ERP e CRM, bots de WhatsApp com IA, sites e plataformas sob medida. Nós projetamos, lançamos e mantemos.',
       ctaPrimary: 'Solicitar orçamento',
       ctaSecondary: 'Ver soluções',
       trust: [
@@ -2499,20 +2472,6 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
             },
           ],
         },
-      ],
-    },
-    marquee: {
-      features: [
-        'Nota fiscal eletrônica',
-        'Estoque em tempo real',
-        'Pagamentos online',
-        'Relatórios e dashboards',
-        'Multi-filial',
-        'IA generativa',
-        'WhatsApp Business',
-        'Agenda e reservas',
-        'Apps web e mobile',
-        'Integrações sob medida',
       ],
     },
     showcase: {
@@ -3222,9 +3181,9 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
     footer: {
       blurb:
-        'Software sob medida e inteligência artificial para negócios reais. Ideias que constroem o futuro.',
-      explore: 'Explorar',
-      solutions: 'Soluções',
+        'Projetamos, lançamos e mantemos software para negócios: PDV, bots de WhatsApp com IA, web e sistemas sob medida.',
+      solutions: 'Serviços',
+      company: 'Empresa',
       contact: 'Contato',
       rights: 'Todos os direitos reservados.',
       proposal: 'Orçamento pelo WhatsApp',

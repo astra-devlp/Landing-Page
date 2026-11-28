@@ -6,13 +6,6 @@ import { ServiceGroup } from '../../../../shared/models/site.models';
 import { Cotizador } from '../cotizador/cotizador';
 import { Reveal } from '../../../../shared/ui/reveal/reveal';
 
-/** Static class names per group so Tailwind can see them at build time. */
-const GROUP_STYLES: Record<ServiceGroup, { text: string; dot: string }> = {
-  manage: { text: 'text-group-manage', dot: 'bg-group-manage' },
-  sell: { text: 'text-group-sell', dot: 'bg-group-sell' },
-  automate: { text: 'text-group-automate', dot: 'bg-group-automate' },
-};
-
 @Component({
   selector: 'app-servicios',
   imports: [RouterLink, Cotizador, Reveal],
@@ -21,10 +14,15 @@ const GROUP_STYLES: Record<ServiceGroup, { text: string; dot: string }> = {
 export class Servicios {
   protected readonly i18n = inject(I18nService);
   protected readonly groups: ServiceGroup[] = ['manage', 'sell', 'automate'];
-  protected readonly styles = GROUP_STYLES;
   protected readonly pagePaths = SERVICE_PAGE_PATHS;
 
   protected itemsOf(group: ServiceGroup) {
     return this.i18n.copy().services.items.filter((item) => item.group === group);
+  }
+
+  /** Position in the full catalogue, so the hero index and this list share numbers. */
+  protected numberOf(service: { title: string }): string {
+    const n = this.i18n.copy().services.items.findIndex((item) => item.title === service.title) + 1;
+    return n < 10 ? `0${n}` : `${n}`;
   }
 }

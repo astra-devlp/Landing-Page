@@ -12,7 +12,7 @@ describe('Proceso', () => {
     const steps = Array.from(element.querySelectorAll('ol > li')).map((li) => [
       li.querySelector('span')?.textContent?.trim(),
       li.querySelector('h3')?.textContent?.trim(),
-      li.querySelector('p.text-group-manage')?.textContent?.replace('check_circle', '').trim(),
+      li.querySelector('p.text-accent')?.textContent?.replace('check_circle', '').trim(),
     ]);
 
     expect(steps).toEqual([

@@ -12,14 +12,14 @@
     <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       @for (pillar of about.pillars; track pillar.title; let i = $index) {
         <li appReveal [revealDelay]="i * 90">
-          <div class="spotlight-card h-full p-7" appSpotlight>
+          <div class="card-static h-full p-7">
           <span
-            class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-solid to-group-automate text-white shadow-lg shadow-brand-solid/30"
+            class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg border border-outline-variant bg-surface-container text-accent"
             aria-hidden="true"
           >
             <span class="material-symbols-outlined text-[26px]">{{ pillar.icon }}</span>
           </span>
-          <h3 class="mb-2 font-display text-[1.25rem] leading-snug font-semibold text-primary">
+          <h3 class="mb-2 font-display text-[1.25rem] leading-snug font-medium text-primary">
             {{ pillar.title }}
           </h3>
           <p class="font-body-md text-body-md text-on-surface-variant">{{ pillar.description }}</p>

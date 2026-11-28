@@ -1,23 +1,48 @@
-<footer class="relative w-full border-t border-outline-variant bg-surface">
+<footer class="relative w-full border-t border-outline-variant bg-surface-container-lowest">
   <div
     class="mx-auto max-w-[1440px] px-margin-mobile pt-12 pb-28 md:px-margin-tablet lg:px-margin lg:pt-14 lg:pb-10"
   >
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-      <div class="flex flex-col items-start md:col-span-5">
+      <div class="flex flex-col items-start md:col-span-4">
         <a class="mb-4 inline-block" routerLink="/" fragment="inicio">
           <app-brand-logo variant="horizontal" imgClass="h-10 w-auto max-w-[240px]" />
         </a>
-        <p class="max-w-sm font-body-sm text-body-sm text-on-surface-variant">
+        <p class="max-w-xs font-body-md text-body-md text-on-surface-variant">
           {{ i18n.copy().footer.blurb }}
         </p>
       </div>
 
-      <nav class="md:col-span-4" [attr.aria-label]="i18n.copy().footer.explore">
-        <ul class="grid grid-cols-2 gap-x-6 gap-y-1">
-          @for (link of i18n.copy().nav; track link.fragment) {
+      <nav class="md:col-span-3" [attr.aria-label]="i18n.copy().footer.solutions">
+        <h2 class="mb-3 font-body-md text-body-md font-medium text-primary">
+          {{ i18n.copy().footer.solutions }}
+        </h2>
+        <ol class="flex flex-col">
+          @for (service of i18n.copy().services.items; track service.title; let n = $index) {
             <li>
               <a
-                class="inline-flex min-h-9 items-center font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-primary"
+                class="flex min-h-8 items-center gap-3 font-body-md text-body-md text-on-surface-variant transition-colors hover:text-accent"
+                routerLink="/"
+                [fragment]="'servicio-' + (n + 1 < 10 ? '0' + (n + 1) : n + 1)"
+              >
+                <span class="font-mono text-[13px] tabular-nums text-outline">{{
+                  n + 1 < 10 ? '0' + (n + 1) : n + 1
+                }}</span>
+                {{ service.title }}
+              </a>
+            </li>
+          }
+        </ol>
+      </nav>
+
+      <nav class="md:col-span-2" [attr.aria-label]="i18n.copy().footer.company">
+        <h2 class="mb-3 font-body-md text-body-md font-medium text-primary">
+          {{ i18n.copy().footer.company }}
+        </h2>
+        <ul class="flex flex-col">
+          @for (link of companyLinks(); track link.fragment) {
+            <li>
+              <a
+                class="flex min-h-8 items-center font-body-md text-body-md text-on-surface-variant transition-colors hover:text-accent"
                 routerLink="/"
                 [fragment]="link.fragment"
               >
@@ -28,9 +53,12 @@
         </ul>
       </nav>
 
-      <div class="flex flex-col items-start gap-1 md:col-span-3">
+      <div class="flex flex-col md:col-span-3">
+        <h2 class="mb-3 font-body-md text-body-md font-medium text-primary">
+          {{ i18n.copy().footer.contact }}
+        </h2>
         <a
-          class="inline-flex min-h-9 items-center gap-2 font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-primary"
+          class="flex min-h-8 items-center gap-2 font-body-md text-body-md text-on-surface-variant transition-colors hover:text-accent"
           [href]="i18n.copy().whatsapp.href"
           target="_blank"
           rel="noopener noreferrer"
@@ -39,7 +67,7 @@
           {{ i18n.copy().whatsapp.phone }}
         </a>
         <a
-          class="inline-flex min-h-9 items-center gap-2 font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-primary"
+          class="flex min-h-8 items-center gap-2 font-body-md text-body-md text-on-surface-variant transition-colors hover:text-accent"
           href="mailto:astra.dev.tech@gmail.com"
         >
           <svg
@@ -49,7 +77,7 @@
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.5"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -60,8 +88,8 @@
           astra.dev.tech&#64;gmail.com
         </a>
         <a
-          class="inline-flex min-h-9 items-center gap-2 font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-primary"
-          href="https://www.instagram.com/astra.devlp?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw=="
+          class="flex min-h-8 items-center gap-2 font-body-md text-body-md text-on-surface-variant transition-colors hover:text-accent"
+          href="https://www.instagram.com/astra.devlp"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -72,13 +100,13 @@
     </div>
 
     <div
-      class="mt-10 flex flex-col gap-3 border-t border-outline-variant pt-6 font-body-sm text-body-sm text-outline md:flex-row md:items-center md:justify-between"
+      class="mt-10 flex flex-col gap-3 border-t border-outline-variant pt-6 font-body-sm text-body-sm text-on-surface-variant md:flex-row md:items-center md:justify-between"
     >
       <p>© {{ year }} Astra Dev. {{ i18n.copy().footer.rights }}</p>
       <nav class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Legal">
         @for (link of legalLinks(); track link.path) {
           <a
-            class="inline-flex min-h-9 items-center transition-colors hover:text-primary"
+            class="inline-flex min-h-9 items-center transition-colors hover:text-accent"
             [routerLink]="link.path"
           >
             {{ link.label }}

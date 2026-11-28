@@ -3,14 +3,6 @@
   id="productos"
   class="relative w-full overflow-hidden border-t border-outline-variant py-16 lg:py-12"
 >
-  <div
-    class="pointer-events-none absolute top-1/4 right-0 -z-10 h-[32rem] w-[48rem] rounded-full bg-brand-solid/15 blur-[140px]"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="pointer-events-none absolute bottom-0 left-0 -z-10 h-[24rem] w-[36rem] rounded-full bg-group-automate/10 blur-[140px]"
-    aria-hidden="true"
-  ></div>
 
   <div class="mx-auto max-w-[1440px] px-margin-mobile md:px-margin-tablet lg:px-margin">
     <div class="mx-auto mb-10 text-center lg:mb-8">
@@ -74,7 +66,7 @@
           <div class="motion-safe:animate-rise">
             <div class="mb-4 flex items-center gap-4">
               <span
-                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-solid to-group-automate text-white shadow-lg shadow-brand-solid/30"
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container text-accent"
                 aria-hidden="true"
               >
                 <span class="material-symbols-outlined text-[28px]">{{ slide.icon }}</span>
@@ -96,7 +88,7 @@
               @for (feature of slide.features; track feature) {
                 <li class="flex items-start gap-3 font-body-md text-body-md text-on-surface">
                   <span
-                    class="material-symbols-outlined mt-px text-[20px] text-group-manage"
+                    class="material-symbols-outlined mt-px text-[20px] text-accent"
                     aria-hidden="true"
                     >check_circle</span
                   >
@@ -109,7 +101,7 @@
 
         <div class="flex flex-wrap items-center gap-3">
           <a
-            class="btn-brand btn-shine inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 font-body-md text-body-md font-semibold"
+            class="btn-brand inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 font-body-md text-body-md font-semibold"
             [href]="ctaHref()"
             target="_blank"
             rel="noopener noreferrer"

@@ -9,7 +9,6 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Spotlight } from '../../../../shared/ui/spotlight/spotlight';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 
 const CLIENT_PAUSE_MS = 900;
@@ -19,7 +18,7 @@ const TYPE_TICK_MS = 22;
 
 @Component({
   selector: 'app-hero',
-  imports: [WhatsappIcon, RouterLink, Spotlight],
+  imports: [WhatsappIcon, RouterLink],
   templateUrl: './hero.html',
 })
 export class Hero {

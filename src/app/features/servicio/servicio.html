@@ -67,7 +67,7 @@
       @for (benefit of page().benefits; track benefit.title; let i = $index) {
         <article appReveal [revealDelay]="i * 70" class="card group p-space-lg">
           <span
-            class="mb-space-md flex h-12 w-12 items-center justify-center rounded-xl bg-brand-solid text-white"
+            class="mb-space-md flex h-12 w-12 items-center justify-center rounded-xl bg-brand-solid text-on-accent"
           >
             <span class="material-symbols-outlined">{{ benefit.icon }}</span>
           </span>

@@ -143,6 +143,7 @@ export interface AppCopy {
     title: string;
     highlight: string;
     body: string;
+    catalogTitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
     trust: { icon: string; text: string }[];
@@ -198,9 +199,6 @@ export interface AppCopy {
     tryNow: string;
     demoBusiness: string;
     demos: { label: string; icon: string; messages: ChatMessage[] }[];
-  };
-  marquee: {
-    features: string[];
   };
   showcase: {
     eyebrow: string;
@@ -291,8 +289,8 @@ export interface AppCopy {
   };
   footer: {
     blurb: string;
-    explore: string;
     solutions: string;
+    company: string;
     contact: string;
     rights: string;
     proposal: string;

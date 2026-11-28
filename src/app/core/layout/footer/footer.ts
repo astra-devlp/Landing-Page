@@ -14,6 +14,10 @@ import { WhatsappIcon } from '../../../shared/ui/whatsapp-icon/whatsapp-icon';
 export class Footer {
   protected readonly i18n = inject(I18nService);
   protected readonly year = new Date().getFullYear();
+  /** Every section link except Servicios, which has its own column listing each service. */
+  protected readonly companyLinks = computed(() =>
+    this.i18n.copy().nav.filter((link) => link.fragment !== 'servicios'),
+  );
   protected readonly legalLinks = computed(() => {
     const copy = this.i18n.copy().legal;
     return [
