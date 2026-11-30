@@ -467,3 +467,41 @@ html.light {
   background-repeat: repeat-x;
   background-position: left center;
 }
+
+/* Laptop screens (1280px+ wide): the hero fills the first screen and the catalogue sits at its foot. */
+@media (min-width: 1280px) {
+  .hero-screen {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+  .hero-screen > * {
+    width: 100%;
+  }
+  .hero-screen > .hero-main {
+    flex: 1;
+    align-content: center;
+    padding-top: 4rem;
+  }
+}
+
+/* Short laptop screens, like 1536x864 or 1366x768: tighter type and spacing so the catalogue stays in view. */
+@media (min-width: 1280px) and (max-height: 900px) {
+  .hero-screen > .hero-main {
+    padding-top: 4.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .hero-screen h1 {
+    margin-bottom: 1.25rem;
+    font-size: 3.25rem;
+  }
+  .hero-screen h1 + p {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 760px) {
+  .hero-screen h1 {
+    font-size: 2.75rem;
+  }
+}
