@@ -16,6 +16,21 @@ const THINKING_MS = 650;
 const RESTART_MS = 4500;
 const TYPE_TICK_MS = 22;
 
+/**
+ * One smooth wave line, 5 periods of 720 units wide (the SVG shows 4), so it can slide one
+ * 1440-unit screen to the left and loop without a seam. `phase` shifts where the crest falls.
+ */
+function wavePath(y: number, amp: number, phase: number): string {
+  let d = `M${-phase},${y} C${120 - phase},${y - amp} ${240 - phase},${y - amp} ${360 - phase},${y}`;
+  let x = 360 - phase;
+  for (let i = 0; i < 9; i++) {
+    const sign = i % 2 === 0 ? 1 : -1;
+    d += ` S${x + 240},${y + sign * amp} ${x + 360},${y}`;
+    x += 360;
+  }
+  return d;
+}
+
 @Component({
   selector: 'app-hero',
   imports: [WhatsappIcon, RouterLink],
@@ -23,6 +38,13 @@ const TYPE_TICK_MS = 22;
 })
 export class Hero {
   protected readonly i18n = inject(I18nService);
+
+  /** Decorative wave behind the hero: height, amplitude, phase, duration (s), colour and opacity. */
+  protected readonly waves = [
+    { d: wavePath(150, 70, 0), seconds: 70, color: 'var(--color-accent)', opacity: 0.8 },
+    { d: wavePath(170, 54, 210), seconds: 90, color: 'var(--color-mint)', opacity: 0.6 },
+    { d: wavePath(130, 88, 430), seconds: 110, color: 'var(--color-accent)', opacity: 0.45 },
+  ];
 
   /** How many finished chat messages are visible. */
   protected readonly shown = signal(0);

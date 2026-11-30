@@ -1,13 +1,37 @@
 <section id="inicio" class="hero-screen relative w-full overflow-hidden">
   <div
-    class="hero-main mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-margin-mobile pt-12 pb-12 md:px-margin-tablet xl:grid-cols-[minmax(0,1fr)_minmax(0,640px)] xl:gap-16 xl:px-margin xl:pt-16 xl:pb-16"
+    class="pointer-events-none absolute top-[34%] right-0 left-[52%] hidden h-[36%] overflow-hidden xl:block"
+    aria-hidden="true"
+  >
+    @for (wave of waves; track $index) {
+      <svg
+        class="absolute top-1/2 left-0 h-[260px] w-[200%] -translate-y-1/2 will-change-transform motion-safe:animate-drift"
+        [style.animation-duration.s]="wave.seconds"
+        viewBox="0 0 2880 300"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          [attr.d]="wave.d"
+          [attr.stroke]="wave.color"
+          [attr.stroke-opacity]="wave.opacity"
+          stroke-width="1.5"
+        />
+      </svg>
+    }
+  </div>
+
+  <div
+    class="hero-main relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-margin-mobile pt-12 pb-12 md:px-margin-tablet xl:grid-cols-[minmax(0,1fr)_minmax(0,640px)] xl:gap-16 xl:px-margin xl:pt-16 xl:pb-16"
   >
     <div class="flex flex-col items-start motion-safe:animate-rise">
       <h1
-        class="mb-6 max-w-[20ch] font-display text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.03em] text-primary sm:text-[3rem] xl:text-[3.5rem]"
+        class="mb-6 max-w-[15ch] font-display text-[2.75rem] leading-[1.02] font-medium tracking-[-0.045em] text-primary sm:text-[3.5rem] xl:text-[4.5rem]"
       >
         {{ i18n.copy().hero.title }}
-        <span class="text-accent">{{ i18n.copy().hero.highlight }}</span>
+        <em class="font-serif text-[1.08em] font-normal tracking-[-0.02em] text-accent">{{
+          i18n.copy().hero.highlight
+        }}</em>
       </h1>
 
       <p class="mb-8 max-w-[34rem] font-body-lg text-body-lg text-on-surface-variant">
@@ -36,9 +60,16 @@
         </a>
       </div>
 
-      <ul class="flex flex-wrap gap-x-6 gap-y-1 font-body-sm text-body-sm text-on-surface-variant">
+      <ul
+        class="flex flex-col gap-3 font-body-sm text-body-sm text-on-surface-variant sm:flex-row sm:flex-wrap sm:gap-x-8"
+      >
         @for (item of i18n.copy().hero.trust; track item.text) {
-          <li>{{ item.text }}</li>
+          <li class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">{{
+              item.icon
+            }}</span>
+            {{ item.text }}
+          </li>
         }
       </ul>
     </div>
@@ -173,7 +204,9 @@
     </figure>
   </div>
 
-  <div class="mx-auto max-w-[1440px] px-margin-mobile pb-16 md:px-margin-tablet xl:px-margin xl:pb-24">
+  <div
+    class="relative z-10 mx-auto max-w-[1440px] px-margin-mobile pb-16 md:px-margin-tablet xl:px-margin xl:pb-24"
+  >
     <div class="mb-4 border-t border-outline-variant pt-6">
       <h2 class="font-body-md text-body-md font-medium text-on-surface-variant">
         {{ i18n.copy().hero.catalogTitle }}

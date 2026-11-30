@@ -95,6 +95,7 @@
   --font-label-md: 'JetBrains Mono', monospace;
   --font-sans: 'Geist', sans-serif;
   --font-display: 'Geist', sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --text-headline-md: 32px;
@@ -363,6 +364,14 @@ html.light {
   --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pop: pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-flow: flow 1.6s linear infinite;
+  --animate-drift: drift 60s linear infinite;
+
+  /* Hero wave: each line is drawn twice as wide as the screen and slides one screen to the left. */
+  @keyframes drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
   @keyframes rise {
     from {
@@ -493,7 +502,7 @@ html.light {
   }
   .hero-screen h1 {
     margin-bottom: 1.25rem;
-    font-size: 3.25rem;
+    font-size: 3.75rem;
   }
   .hero-screen h1 + p {
     margin-bottom: 1.5rem;
@@ -502,6 +511,6 @@ html.light {
 
 @media (min-width: 1280px) and (max-height: 760px) {
   .hero-screen h1 {
-    font-size: 2.75rem;
+    font-size: 3rem;
   }
 }
