@@ -239,8 +239,6 @@ export interface AppCopy {
   };
   projects: {
     eyebrow: string;
-    title: string;
-    note: string;
     includes: string;
     spec: string;
     live: string;
