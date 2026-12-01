@@ -1,26 +1,7 @@
 <section id="inicio" class="hero-screen relative w-full overflow-hidden">
-  <div
-    class="pointer-events-none absolute top-[34%] right-0 left-[52%] hidden h-[36%] overflow-hidden xl:block"
-    aria-hidden="true"
-  >
-    @for (wave of waves; track $index) {
-      <svg
-        class="absolute top-1/2 left-0 h-[260px] w-[200%] -translate-y-1/2 will-change-transform motion-safe:animate-drift"
-        [style.animation-duration.s]="wave.seconds"
-        viewBox="0 0 2880 300"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        <path
-          [attr.d]="wave.d"
-          [attr.stroke]="wave.color"
-          [attr.stroke-opacity]="wave.opacity"
-          stroke-width="1.5"
-        />
-      </svg>
-    }
+  <div class="absolute inset-0" aria-hidden="true">
+    <app-solar-system />
   </div>
-
   <div
     class="hero-main relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-margin-mobile pt-12 pb-12 md:px-margin-tablet xl:grid-cols-[minmax(0,1fr)_minmax(0,640px)] xl:gap-16 xl:px-margin xl:pt-16 xl:pb-16"
   >
@@ -79,13 +60,13 @@
       [attr.aria-label]="i18n.copy().hero.chat.demo.label"
     >
       <div
-        class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-0"
+        class="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-0"
         aria-hidden="true"
       >
         <div
           class="w-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low sm:w-[280px] sm:shrink-0"
         >
-          <div class="flex items-center gap-3 border-b border-outline-variant px-4 py-3">
+          <div class="flex items-center gap-3 border-b border-outline-variant px-4 py-2.5 sm:py-3">
             <span
               class="flex h-9 w-9 items-center justify-center rounded-full bg-[#25d366] text-[#0b0b0d]"
             >
@@ -100,7 +81,7 @@
               </span>
             </span>
           </div>
-          <div class="flex h-[320px] flex-col justify-end gap-2 overflow-hidden p-4">
+          <div class="flex h-[236px] flex-col justify-end gap-2 overflow-hidden p-3 sm:h-[320px] sm:p-4">
             @for (message of visibleMessages(); track $index) {
               <p
                 class="max-w-[88%] rounded-2xl px-3.5 py-2 font-body-md text-[14px] leading-5 motion-safe:animate-pop"
@@ -140,7 +121,7 @@
           </div>
         </div>
 
-        <div class="flex flex-col items-center gap-1 px-2 text-center text-accent sm:w-[104px] sm:shrink-0 sm:self-center">
+        <div class="flex flex-row items-center justify-center gap-2 text-center text-accent sm:w-[104px] sm:flex-col sm:gap-1 sm:px-2 sm:shrink-0 sm:self-center">
           <span class="sm:hidden"
             ><span class="material-symbols-outlined rotate-90 text-[22px]">sync_alt</span></span
           >
@@ -162,19 +143,19 @@
         </div>
 
         <div
-          class="w-full rounded-lg border border-dashed border-outline bg-surface-bright p-4 sm:w-[240px] sm:shrink-0"
+          class="w-full rounded-lg border border-dashed border-outline bg-surface-bright p-3 sm:w-[240px] sm:p-4 sm:shrink-0"
         >
           <p
-            class="mb-4 flex items-center gap-2 font-body-md text-body-md font-semibold text-primary"
+            class="mb-2 flex items-center gap-2 font-body-md sm:mb-4 text-body-md font-semibold text-primary"
           >
             {{ i18n.copy().hero.chat.demo.system }}
           </p>
           <p class="mb-1 font-body-sm text-body-sm text-on-surface-variant">
             {{ i18n.copy().hero.chat.demo.item }}
           </p>
-          <p class="mb-4 flex items-baseline gap-2">
+          <p class="mb-2 flex items-baseline gap-2 sm:mb-4">
             <span
-              class="font-mono text-[2.5rem] leading-none font-medium text-primary tabular-nums"
+              class="font-mono text-[2rem] leading-none font-medium sm:text-[2.5rem] text-primary tabular-nums"
             >
               {{ stock() }}
             </span>
@@ -182,7 +163,7 @@
               {{ i18n.copy().hero.chat.demo.unit }} · {{ i18n.copy().hero.chat.demo.stock }}
             </span>
           </p>
-          <div class="min-h-[3.25rem]">
+          <div class="min-h-[3.25rem] sm:min-h-[3.25rem]">
             @if (finished()) {
               <div class="border-t border-dashed border-outline pt-3 motion-safe:animate-pop">
                 <p
