@@ -517,6 +517,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       clientBadge: 'Cliente real',
       productBadge: 'Producto propio',
       offerBadge: 'Solución',
+      delivered: 'Lo que entregamos',
+      nextTitle: 'Tu negocio puede ser el siguiente',
+      nextBody: 'Cuéntanos qué necesitas y te respondemos con una propuesta clara.',
+      nextCta: 'Solicitar cotización',
       items: {
         'dr-cristian': {
           kind: 'client',
@@ -536,6 +540,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           image: '/projects/dr-cristian-valencia-sitio.jpg',
           imageAlt: 'Sitio web del Dr. Cristian Valencia en un portátil y un celular',
           imageFit: 'contain',
+          cover: '/projects/dr-cristian-valencia-home.jpg',
           liveUrl: 'https://drcristianvalencia.com/',
           href: whatsappUrl(
             'Hola Astra Dev, vi el sitio del Dr. Cristian Valencia y quiero una página web para mi negocio.',
@@ -1585,6 +1590,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       clientBadge: 'Real client',
       productBadge: 'Our product',
       offerBadge: 'Solution',
+      delivered: 'What we delivered',
+      nextTitle: 'Your business could be next',
+      nextBody: 'Tell us what you need and we will reply with a clear proposal.',
+      nextCta: 'Request a quote',
       items: {
         'dr-cristian': {
           kind: 'client',
@@ -1604,6 +1613,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           image: '/projects/dr-cristian-valencia-sitio.jpg',
           imageAlt: 'Dr. Cristian Valencia’s website on a laptop and a phone',
           imageFit: 'contain',
+          cover: '/projects/dr-cristian-valencia-home.jpg',
           liveUrl: 'https://drcristianvalencia.com/',
           href: whatsappUrl(
             'Hi Astra Dev, I saw Dr. Cristian Valencia’s website and I would like a website for my business.',
@@ -2648,6 +2658,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       clientBadge: 'Cliente real',
       productBadge: 'Produto próprio',
       offerBadge: 'Solução',
+      delivered: 'O que entregamos',
+      nextTitle: 'Seu negócio pode ser o próximo',
+      nextBody: 'Conte o que você precisa e respondemos com uma proposta clara.',
+      nextCta: 'Solicitar orçamento',
       items: {
         'dr-cristian': {
           kind: 'client',
@@ -2667,6 +2681,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           image: '/projects/dr-cristian-valencia-sitio.jpg',
           imageAlt: 'Site do Dr. Cristian Valencia em um notebook e um celular',
           imageFit: 'contain',
+          cover: '/projects/dr-cristian-valencia-home.jpg',
           liveUrl: 'https://drcristianvalencia.com/',
           href: whatsappUrl(
             'Olá Astra Dev, vi o site do Dr. Cristian Valencia e quero um site para o meu negócio.',

@@ -245,6 +245,10 @@ export interface AppCopy {
     clientBadge: string;
     productBadge: string;
     offerBadge: string;
+    delivered: string;
+    nextTitle: string;
+    nextBody: string;
+    nextCta: string;
     items: Record<ProjectId, ProjectItem>;
   };
   faq: {

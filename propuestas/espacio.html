@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Propuestas de espacio · ASTRA DEV</title>
+<style>
+  html, body { background: #0c1b1e; }
+  :root {
+    --bg: #0c1b1e; --text: #f6f9f7; --muted: #a5b7b5; --line: #234045;
+    --accent: #e0794f; --mint: #6fb8b0; --on-accent: #0c1b1e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { color: var(--text); font-family: 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  body.scrollable { overflow-y: auto; }
+  .stage { position: relative; height: 100svh; overflow: hidden; }
+  .layer { position: absolute; inset: 0; display: none; }
+  .layer.on { display: block; }
+  .layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #vD canvas { position: fixed; }
+  #vD { position: fixed; }
+  #vE video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #vE .shade { position: absolute; inset: 0; background: rgba(12, 27, 30, .55); }
+
+  header { position: absolute; z-index: 6; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px 4rem; pointer-events: none; }
+  header img { height: 34px; width: auto; }
+  header span { font-size: 13px; color: var(--muted); }
+
+  .copy { position: absolute; z-index: 5; left: 4rem; top: 50%; transform: translateY(-50%); width: min(38rem, 48vw); pointer-events: none; }
+  .copy > * { pointer-events: auto; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.02; font-weight: 500; letter-spacing: -.045em; margin-bottom: 1.5rem; text-wrap: balance; }
+  h1 em { font-family: 'Instrument Serif', 'Times New Roman', serif; font-size: 1.08em; font-weight: 400; letter-spacing: -.02em; color: var(--accent); }
+  .lede { font-size: 1.125rem; line-height: 1.6; color: var(--muted); max-width: 34rem; margin-bottom: 2rem; }
+  .actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: .5rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; text-decoration: none; }
+  .link { color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--line); padding: .5rem 0; }
+
+  /* C: órbitas */
+  #vC svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .chip { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: #112326; border: 1px solid var(--line); color: var(--text); will-change: transform; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .chip.m i { background: var(--mint); }
+  #chatC { position: absolute; z-index: 2; width: 250px; border-radius: 1rem; border: 1px solid var(--line); background: #112326; overflow: hidden; transform: translate(-50%, -50%); }
+  #chatC .top { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+  #chatC .top b { width: 28px; height: 28px; border-radius: 50%; background: #25d366; }
+  #chatC .body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  #chatC p { font-size: 13px; line-height: 1.4; padding: 8px 11px; border-radius: 14px; max-width: 90%; }
+  #chatC .c { background: #1b3237; border-top-left-radius: 4px; align-self: flex-start; }
+  #chatC .b { background: var(--accent); color: var(--on-accent); border-top-right-radius: 4px; align-self: flex-end; }
+
+  /* D: relleno para ver el paralaje */
+  #spacerD { display: none; position: relative; z-index: 5; }
+  body.scrollable #spacerD { display: block; }
+  #spacerD section { min-height: 90vh; padding: 20vh 4rem 0; border-top: 1px solid var(--line); }
+  #spacerD h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; letter-spacing: -.035em; margin-bottom: .75rem; }
+  #spacerD p { color: var(--muted); max-width: 30rem; line-height: 1.6; }
+
+  .dock { position: fixed; z-index: 20; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(960px, calc(100vw - 24px)); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .caption { text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 44rem; padding: 8px 14px; border-radius: 10px; background: rgba(12, 27, 30, .82); border: 1px solid var(--line); }
+  .caption strong { color: var(--text); }
+  .caption .sub { margin-left: 8px; }
+  .caption .sub button { font: inherit; font-size: 12px; margin-left: 4px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+  .caption .sub button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); }
+  .switch { display: flex; gap: 6px; padding: 6px; border-radius: 12px; background: rgba(12, 27, 30, .9); border: 1px solid var(--line); max-width: 100%; overflow-x: auto; }
+  .switch button { font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; padding: 9px 14px; border-radius: 8px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+  .switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); background: rgba(224, 121, 79, .12); }
+  .switch button:focus-visible, .caption button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toast { position: fixed; z-index: 30; top: 80px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #112326; border: 1px solid var(--accent); font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+
+  @media (max-width: 900px) {
+    header { padding: 18px 20px; }
+    .copy { left: 20px; right: 20px; width: auto; top: 96px; transform: none; }
+    h1 { font-size: 2.4rem; margin-bottom: 1rem; }
+    .lede { font-size: 1rem; margin-bottom: 1.25rem; }
+    #spacerD section { padding-inline: 20px; }
+  }
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" />
+
+<div class="stage">
+  <header>
+    <img src="../public/brand/logo-horizontal.png" alt="ASTRA DEV" />
+    <span>Propuestas de identidad · espacio</span>
+  </header>
+
+  <div class="layer on" id="vA"><canvas id="cA"></canvas></div>
+  <div class="layer" id="vB"><canvas id="cB"></canvas></div>
+  <div class="layer" id="vC">
+    <svg id="ringsC" aria-hidden="true"></svg>
+    <div id="chatC" aria-hidden="true">
+      <div class="top"><b></b>Asistente de tu tienda</div>
+      <div class="body">
+        <p class="c">Hola, ¿tienen los tenis blancos en talla 40?</p>
+        <p class="b">¡Hola! Sí, nos quedan 3 pares. ¿Te aparto unos?</p>
+        <p class="c">Sí, por favor.</p>
+      </div>
+    </div>
+  </div>
+  <div class="layer" id="vD"><canvas id="cD"></canvas></div>
+  <div class="layer" id="vE"><video id="vid" muted loop playsinline autoplay></video><div class="shade"></div></div>
+
+  <div class="copy">
+    <h1>Hacemos el software que tu negocio usa <em>todos los días</em></h1>
+    <p class="lede">Sistemas POS, ERP y CRM, bots de WhatsApp con IA, páginas web y plataformas a la medida. Los diseñamos, los lanzamos y los mantenemos nosotros.</p>
+    <div class="actions">
+      <a class="btn" href="#">Solicitar cotización</a>
+      <a class="link" href="#">Ver soluciones ↓</a>
+    </div>
+  </div>
+</div>
+
+<div id="spacerD">
+  <section><h2>Lo que hacemos</h2><p>Mira cómo las capas de estrellas se mueven a distinta velocidad mientras bajas.</p></section>
+  <section><h2>Proyectos</h2><p>El cielo acompaña toda la página, no solo el hero.</p></section>
+  <section><h2>Proceso</h2><p>Estrellas lejanas casi quietas, cercanas más rápidas.</p></section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="dock">
+  <p class="caption" id="caption"></p>
+  <nav class="switch" aria-label="Propuestas">
+    <button data-k="A">A · Constelación</button>
+    <button data-k="B">B · Logo estelar</button>
+    <button data-k="C">C · Órbitas</button>
+    <button data-k="D">D · Cielo con scroll</button>
+    <button data-k="E">E · Video</button>
+  </nav>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dpr = Math.min(devicePixelRatio || 1, 1.5);
+const mouse = { x: -9999, y: -9999 };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+
+function fit(cv) {
+  const r = cv.getBoundingClientRect();
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { c, w: r.width, h: r.height };
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+const makeStars = (S, per) => Array.from({ length: Math.round(S.w * S.h / per) }, () => ({ x: rnd(0, S.w), y: rnd(0, S.h), r: rnd(.4, 1.3), p: rnd(0, 6.28), m: Math.random() < .2 }));
+function drawStars(S, stars, t, k = 1) {
+  for (const s of stars) {
+    const a = (reduce ? .5 : .25 + .6 * (.5 + .5 * Math.sin(t * .0015 + s.p))) * k;
+    S.c.fillStyle = s.m ? `rgba(111,184,176,${a})` : `rgba(246,249,247,${a})`;
+    S.c.beginPath(); S.c.arc(s.x, s.y, s.r, 0, 6.283); S.c.fill();
+  }
+}
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1600); }
+
+/* ---------- A · Constelación de servicios ---------- */
+const A = (() => {
+  const cv = $('#cA');
+  const names = ['Sistema POS', 'ERP', 'CRM', 'Bots de WhatsApp', 'Páginas web', 'Plataformas SaaS', 'Integraciones de IA', 'Sistemas a la medida'];
+  const base = [[.60, .30], [.70, .18], [.80, .34], [.90, .22], [.93, .50], [.82, .64], [.70, .52], [.64, .76]];
+  const edges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [6, 2], [5, 7], [6, 7]];
+  let S, stars, pts, hover = -1, run = false, raf;
+  function init() {
+    S = fit(cv); stars = makeStars(S, 9000);
+    const narrow = S.w < 800;
+    pts = base.map((b, i) => {
+      const x = narrow ? .1 + (b[0] - .55) / .4 * .8 : b[0], y = narrow ? .5 + b[1] * .42 : b[1];
+      return { bx: x * S.w, by: y * S.h, x: 0, y: 0, ox: 0, oy: 0, name: names[i] };
+    });
+  }
+  function frame(t) {
+    if (!run) return;
+    const r = cv.getBoundingClientRect(), mx = mouse.x - r.left, my = mouse.y - r.top, c = S.c;
+    c.clearRect(0, 0, S.w, S.h); drawStars(S, stars, t);
+    let best = -1, bd = 30;
+    pts.forEach((p, i) => {
+      const dx = mx - p.bx, dy = my - p.by, d = Math.hypot(dx, dy) || 1;
+      const pull = d < 260 ? (1 - d / 260) * 16 : 0;
+      p.ox += (dx / d * pull - p.ox) * .08; p.oy += (dy / d * pull - p.oy) * .08;
+      const fl = reduce ? 0 : 6;
+      p.x = p.bx + Math.sin(t * .0006 + i * 1.7) * fl + p.ox; p.y = p.by + Math.cos(t * .0005 + i * 2.3) * fl + p.oy;
+      const hd = Math.hypot(mx - p.x, my - p.y); if (hd < bd) { bd = hd; best = i; }
+    });
+    hover = best; cv.style.cursor = hover >= 0 ? 'pointer' : 'default';
+    for (const [a, b] of edges) {
+      const hot = hover === a || hover === b;
+      c.strokeStyle = hot ? 'rgba(224,121,79,.8)' : 'rgba(111,184,176,.3)'; c.lineWidth = hot ? 1.4 : 1;
+      c.beginPath(); c.moveTo(pts[a].x, pts[a].y); c.lineTo(pts[b].x, pts[b].y); c.stroke();
+    }
+    c.font = '13px Geist, system-ui, sans-serif'; c.textBaseline = 'middle';
+    pts.forEach((p, i) => {
+      const hot = i === hover, R = hot ? 9 : 6;
+      const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R * 3.2);
+      g.addColorStop(0, hot ? 'rgba(224,121,79,.55)' : 'rgba(224,121,79,.28)'); g.addColorStop(1, 'rgba(224,121,79,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, R * 3.2, 0, 6.283); c.fill();
+      c.strokeStyle = hot ? '#e0794f' : '#f6f9f7'; c.lineWidth = 1.4; c.beginPath();
+      c.moveTo(p.x - R, p.y); c.lineTo(p.x + R, p.y); c.moveTo(p.x, p.y - R); c.lineTo(p.x, p.y + R); c.stroke();
+      c.fillStyle = hot ? '#fff' : '#f6f9f7'; c.beginPath(); c.arc(p.x, p.y, 2.4, 0, 6.283); c.fill();
+      const left = p.x > S.w - 170; c.textAlign = left ? 'right' : 'left';
+      c.fillStyle = hot ? '#ffffff' : 'rgba(165,183,181,.9)'; c.font = (hot ? '600 ' : '400 ') + '13px Geist, system-ui, sans-serif';
+      c.fillText(p.name, p.x + (left ? -14 : 14), p.y - 14);
+    });
+    raf = requestAnimationFrame(frame);
+  }
+  cv.addEventListener('click', () => { if (hover >= 0) toast('→ bajaría a #servicio-0' + (hover + 1) + ' · ' + pts[hover].name); });
+  return { start() { init(); run = true; raf = requestAnimationFrame(frame); }, stop() { run = false; cancelAnimationFrame(raf); }, resize: init };
+})();
+
+/* ---------- B · Logo hecho de estrellas ---------- */
+const B = (() => {
+  const cv = $('#cB');
+  let S, parts, stars, run = false, raf;
+  function init() {
+    S = fit(cv); stars = makeStars(S, 16000);
+    const narrow = S.w < 800, off = document.createElement('canvas');
+    off.width = Math.round(S.w); off.height = Math.round(S.h);
+    const o = off.getContext('2d'), size = narrow ? Math.min(S.w * .8, S.h * .45) : Math.min(S.h * .78, S.w * .42);
+    o.fillStyle = '#fff'; o.font = `700 ${size}px Geist, Arial, sans-serif`; o.textAlign = 'center'; o.textBaseline = 'middle';
+    o.fillText('A', S.w * (narrow ? .5 : .72), S.h * (narrow ? .74 : .54));
+    const data = o.getImageData(0, 0, off.width, off.height).data, step = Math.max(4, Math.round(size / 80));
+    parts = [];
+    for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step)
+      if (data[(y * off.width + x) * 4 + 3] > 128) parts.push({ tx: x, ty: y, x: reduce ? x : rnd(0, S.w), y: reduce ? y : rnd(0, S.h), vx: 0, vy: 0, g: Math.random() < .7 ? 0 : Math.random() < .65 ? 1 : 2 });
+  }
+  const fills = ['rgba(246,249,247,.92)', 'rgba(224,121,79,.95)', 'rgba(111,184,176,.9)'];
+  function frame(t) {
+    if (!run) return;
+    const r = cv.getBoundingClientRect(), mx = mouse.x - r.left, my = mouse.y - r.top, c = S.c;
+    c.clearRect(0, 0, S.w, S.h); drawStars(S, stars, t, .6);
+    for (const p of parts) {
+      p.vx += (p.tx - p.x) * .035; p.vy += (p.ty - p.y) * .035;
+      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+      if (d < 110 && d > 0) { const f = (1 - d / 110) * 6; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx *= .86; p.vy *= .86; p.x += p.vx; p.y += p.vy;
+    }
+    for (let g = 0; g < 3; g++) { c.fillStyle = fills[g]; for (const p of parts) if (p.g === g) c.fillRect(p.x, p.y, 1.9, 1.9); }
+    raf = requestAnimationFrame(frame);
+  }
+  return { start() { (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { init(); run = true; raf = requestAnimationFrame(frame); }); }, stop() { run = false; cancelAnimationFrame(raf); }, resize: init };
+})();
+
+/* ---------- C · Órbitas alrededor de la demo ---------- */
+const C = (() => {
+  const root = $('#vC'), svg = $('#ringsC'), chat = $('#chatC');
+  const rings = [
+    { a: 230, sp: .00018, items: [['Sistema POS', 0, 0], ['ERP', 3.4, 1]] },
+    { a: 300, sp: -.00013, items: [['CRM', 1, 1], ['Bots de WhatsApp', 3, 0], ['Integraciones de IA', 5.2, 0]] },
+    { a: 350, sp: .0001, items: [['Páginas web', .5, 1], ['Plataformas SaaS', 2.6, 0], ['A la medida', 4.6, 1]] },
+  ];
+  let S, chips = [], run = false, raf, cx, cy, k;
+  const tilt = -16 * Math.PI / 180;
+  function init() {
+    const r = root.getBoundingClientRect(); S = { w: r.width, h: r.height };
+    const narrow = S.w < 800; k = narrow ? Math.min(.55, S.w / 760) : Math.min(1, S.w / 1500);
+    cx = S.w * (narrow ? .5 : .68); cy = S.h * (narrow ? .72 : .53);
+    chat.style.left = cx + 'px'; chat.style.top = cy + 'px'; chat.style.transform = `translate(-50%,-50%) scale(${narrow ? .8 : 1})`;
+    svg.innerHTML = rings.map(g => `<ellipse cx="${cx}" cy="${cy}" rx="${g.a * k}" ry="${g.a * k * .4}" transform="rotate(-16 ${cx} ${cy})" fill="none" stroke="#3d6a70" stroke-width="1.2" stroke-dasharray="2 6"/>`).join('');
+    chips.forEach(c => c.el.remove()); chips = [];
+    rings.forEach(g => g.items.forEach(([name, ph, m]) => {
+      const el = document.createElement('span'); el.className = 'chip' + (m ? ' m' : ''); el.innerHTML = `<i></i>${name}`; root.appendChild(el);
+      chips.push({ el, g, ph });
+    }));
+  }
+  function frame(t) {
+    if (!run) return;
+    for (const c of chips) {
+      const ang = c.ph + (reduce ? 0 : t * c.g.sp), a = c.g.a * k, b = a * .4;
+      const ex = a * Math.cos(ang), ey = b * Math.sin(ang), front = (Math.sin(ang) + 1) / 2;
+      const x = cx + ex * Math.cos(tilt) - ey * Math.sin(tilt), y = cy + ex * Math.sin(tilt) + ey * Math.cos(tilt);
+      c.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${.82 + .22 * front})`;
+      c.el.style.opacity = .45 + .55 * front; c.el.style.zIndex = front > .5 ? 3 : 1;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  return { start() { init(); run = true; raf = requestAnimationFrame(frame); }, stop() { run = false; cancelAnimationFrame(raf); }, resize: init };
+})();
+
+/* ---------- D · Cielo que viaja con el scroll ---------- */
+const D = (() => {
+  const cv = $('#cD');
+  let S, layers, shoot = null, next = 0, run = false, raf;
+  const defs = [{ n: 110, f: .12, r: [.4, .9], col: '246,249,247', a: .45 }, { n: 70, f: .3, r: [.7, 1.3], col: '111,184,176', a: .7 }, { n: 40, f: .65, r: [1.1, 2.1], col: '224,121,79', a: .85 }];
+  function init() {
+    S = fit(cv);
+    layers = defs.map(d => ({ ...d, s: Array.from({ length: Math.round(d.n * Math.max(.6, S.w / 1440)) }, () => ({ x: rnd(0, S.w), y: rnd(0, S.h), r: rnd(d.r[0], d.r[1]), p: rnd(0, 6.28) })) }));
+  }
+  function frame(t) {
+    if (!run) return;
+    const c = S.c, sy = scrollY, mx = mouse.x < 0 ? 0 : (mouse.x / S.w - .5);
+    c.clearRect(0, 0, S.w, S.h);
+    for (const L of layers) for (const s of L.s) {
+      const y = (((s.y - sy * L.f) % S.h) + S.h) % S.h, x = s.x - mx * 30 * L.f * 2;
+      const a = L.a * (reduce ? 1 : .65 + .35 * Math.sin(t * .0012 + s.p));
+      c.fillStyle = `rgba(${L.col},${a})`; c.beginPath(); c.arc(x, y, s.r, 0, 6.283); c.fill();
+    }
+    if (!reduce) {
+      if (!shoot && t > next) { shoot = { x: rnd(.4, 1) * S.w, y: rnd(0, .3) * S.h, vx: -9, vy: 4.5, life: 0 }; next = t + rnd(3500, 6500); }
+      if (shoot) {
+        const s = shoot, tx = s.x - s.vx * 14, ty = s.y - s.vy * 14, g = c.createLinearGradient(s.x, s.y, tx, ty);
+        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(224,121,79,0)');
+        c.strokeStyle = g; c.lineWidth = 1.6; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(tx, ty); c.stroke();
+        s.x += s.vx; s.y += s.vy; if (++s.life > 70) shoot = null;
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  return { start() { init(); run = true; next = 1200; raf = requestAnimationFrame(frame); }, stop() { run = false; cancelAnimationFrame(raf); }, resize: init };
+})();
+
+/* ---------- E · Video ---------- */
+const VID = {
+  nebula: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_030633_1712fc71-4979-4e14-98f9-9f95702ab3da.mp4',
+  earth: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260613_180732_a54afbf6-b30d-470e-861f-669871f09f67.mp4',
+};
+let vidKey = 'nebula';
+const E = {
+  start() { const v = $('#vid'); v.src = VID[vidKey]; v.play().catch(() => {}); },
+  stop() { $('#vid').pause(); },
+  resize() {},
+};
+
+/* ---------- Selector ---------- */
+const V = { A, B, C, D, E };
+const info = {
+  A: ['Constelación de servicios', 'Los 8 servicios son estrellas unidas por líneas. Pasa el cursor: se acercan, se encienden y muestran su nombre; clic para ir a la sección.', 'Costo: medio (canvas 2D). Identidad: alta, porque el espacio es el catálogo.'],
+  B: ['Logo hecho de estrellas', 'Cientos de puntos se juntan para formar la «A» de ASTRA. Mueve el cursor sobre ella y se dispersan; al soltarlos vuelven.', 'Costo: medio-alto. Muy llamativo, pero compite con la demo de WhatsApp.'],
+  C: ['Órbitas alrededor de la demo', 'La demo de WhatsApp es el «planeta»; POS, ERP, CRM, bot e IA giran como satélites en tres órbitas.', 'Costo: bajo (JS + SVG, sin canvas). Cuenta lo que hace ASTRA: un sistema con piezas conectadas.'],
+  D: ['Cielo que viaja con el scroll', 'Tres capas de estrellas (blanca, menta, terracota) a distinta velocidad y una estrella fugaz de vez en cuando. Haz scroll para verlo.', 'Costo: bajo-medio. Identidad para toda la página, pero más decorativo.'],
+  E: ['Video real de espacio', 'Metraje real como fondo.', 'Costo: alto en móvil y depende de un video externo. Los colores chocan con la paleta terracota y verde.'],
+};
+let cur = null;
+function show(k) {
+  if (cur) V[cur].stop();
+  cur = k;
+  for (const key in V) $('#v' + key).classList.toggle('on', key === k);
+  document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  document.body.classList.toggle('scrollable', k === 'D');
+  scrollTo(0, 0);
+  const [t, d, c] = info[k];
+  $('#caption').innerHTML = `<strong>${k} · ${t}.</strong> ${d} <br>${c}` + (k === 'E' ? `<span class="sub">Fondo: <button data-v="nebula" aria-pressed="${vidKey === 'nebula'}">Nebula River</button><button data-v="earth" aria-pressed="${vidKey === 'earth'}">Blue Earth Arc</button></span>` : '');
+  history.replaceState(null, '', '#' + k);
+  requestAnimationFrame(() => V[k].start());
+}
+document.querySelector('.switch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+$('#caption').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { vidKey = b.dataset.v; show('E'); } });
+addEventListener('keydown', e => { const k = 'ABCDE'['12345'.indexOf(e.key)]; if (k) show(k); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => cur && V[cur].resize(), 150); });
+show(/^#[A-E]$/.test(location.hash) ? location.hash[1] : 'A');
+</script>
+</body>
+</html>

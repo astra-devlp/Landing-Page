@@ -58,6 +58,8 @@ export interface ProjectItem {
   imageAlt: string;
   imageFit?: 'cover' | 'contain';
   imageAnchor?: 'center' | 'right';
+  /** Wide screenshot for the clients section, when it differs from `image`. */
+  cover?: string;
   href: string;
   liveUrl?: string;
 }
