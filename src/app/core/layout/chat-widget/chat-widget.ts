@@ -41,7 +41,7 @@ function readSession(key: string): boolean {
   template: `
     @if (open()) {
       <section
-        class="fixed right-4 bottom-20 z-50 flex h-[min(560px,calc(100dvh-10rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface-container-low shadow-2xl motion-safe:animate-rise sm:right-6 sm:bottom-24"
+        class="fixed right-4 bottom-[5.5rem] z-50 flex h-[min(560px,calc(100dvh-11rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface-container-low shadow-2xl motion-safe:animate-rise sm:right-6 sm:bottom-24"
         role="dialog"
         [attr.aria-label]="copy().title"
       >
@@ -117,6 +117,15 @@ function readSession(key: string): boolean {
               role="alert"
             >
               {{ error() }}
+              <a
+                class="mt-space-xs flex items-center gap-space-xs font-semibold text-[#25D366] hover:underline"
+                [href]="handoffHref()"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <app-whatsapp-icon [size]="16" />
+                {{ copy().handoff }}
+              </a>
             </p>
           }
 
@@ -171,7 +180,7 @@ function readSession(key: string): boolean {
 
     @if (nudge() && !open()) {
       <div
-        class="fixed right-4 bottom-20 z-40 flex max-w-[260px] items-start gap-space-xs rounded-2xl rounded-br-sm border border-outline-variant bg-surface-container-low p-space-sm pl-space-md shadow-xl motion-safe:animate-pop sm:right-24 sm:bottom-8"
+        class="fixed right-20 bottom-24 z-40 flex max-w-[220px] items-start gap-space-xs rounded-2xl rounded-br-sm border border-outline-variant bg-surface-container-low p-space-sm pl-space-md shadow-xl motion-safe:animate-pop sm:right-24 sm:bottom-8"
       >
         <button
           class="text-left font-body-md text-body-sm font-medium text-on-surface"
@@ -333,23 +342,33 @@ export class ChatWidget {
     this.scrollToEnd();
 
     try {
+      const result = await this.ask();
+      if (result.reply) {
+        this.reveal(result.reply);
+      } else {
+        this.error.set(result.rateLimited ? this.copy().rateLimited : this.copy().error);
+      }
+    } finally {
+      this.loading.set(false);
+      this.scrollToEnd();
+    }
+  }
+
+  /** One call to the chat function; the server already falls back across models. */
+  private async ask(): Promise<{ reply?: string; rateLimited?: boolean }> {
+    try {
       const response = await fetch(CHAT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: this.turns(), lang: this.i18n.lang() }),
       });
       const data = (await response.json().catch(() => ({}))) as { reply?: string; error?: string };
-
       if (response.ok && data.reply) {
-        this.reveal(data.reply);
-      } else {
-        this.error.set(data.error === 'rate_limited' ? this.copy().rateLimited : this.copy().error);
+        return { reply: data.reply };
       }
+      return { rateLimited: data.error === 'rate_limited' };
     } catch {
-      this.error.set(this.copy().error);
-    } finally {
-      this.loading.set(false);
-      this.scrollToEnd();
+      return {};
     }
   }
 

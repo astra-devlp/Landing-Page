@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../../../../core/i18n/i18n.service';
+import { SolarSystem } from '../../../../core/layout/sky/solar-system';
 
 const CLIENT_PAUSE_MS = 900;
 const THINKING_MS = 650;
@@ -18,12 +19,11 @@ const TYPE_TICK_MS = 22;
 
 @Component({
   selector: 'app-hero',
-  imports: [WhatsappIcon, RouterLink],
+  imports: [WhatsappIcon, RouterLink, SolarSystem],
   templateUrl: './hero.html',
 })
 export class Hero {
   protected readonly i18n = inject(I18nService);
-  protected readonly trustIcons = ['forum', 'layers', 'support_agent'];
 
   /** How many finished chat messages are visible. */
   protected readonly shown = signal(0);

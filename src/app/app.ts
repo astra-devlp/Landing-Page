@@ -8,10 +8,11 @@ import { ChatWidget } from './core/layout/chat-widget/chat-widget';
 import { MobileCtaBar } from './core/layout/mobile-cta-bar/mobile-cta-bar';
 import { Footer } from './core/layout/footer/footer';
 import { Header } from './core/layout/header/header';
+import { Sky } from './core/layout/sky/sky';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, ChatWidget, MobileCtaBar, CookieBanner],
+  imports: [RouterOutlet, Sky, Header, Footer, ChatWidget, MobileCtaBar, CookieBanner],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

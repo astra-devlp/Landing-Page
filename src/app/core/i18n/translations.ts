@@ -3,13 +3,14 @@ import { AppCopy, Lang } from './i18n.models';
 
 export const TRANSLATIONS: Record<Lang, AppCopy> = {
   es: {
-    title: 'AstraDev — Software a la medida e Inteligencia Artificial',
+    title: 'AstraDev — Empresa de desarrollo de software e inteligencia artificial',
     nav: [
-      { label: 'Proyectos', fragment: 'proyectos' },
-      { label: 'Soluciones', fragment: 'servicios' },
+      { label: 'Servicios', fragment: 'servicios' },
+      { label: 'Productos', fragment: 'productos' },
+      { label: 'Nosotros', fragment: 'empresa' },
       { label: 'IA', fragment: 'ia' },
+      { label: 'Clientes', fragment: 'proyectos' },
       { label: 'Proceso', fragment: 'proceso' },
-      { label: 'Preguntas', fragment: 'preguntas' },
       { label: 'Contacto', fragment: 'contacto' },
     ],
     header: {
@@ -53,15 +54,17 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
         'Estoy recibiendo muchas preguntas. Espera un momento o escríbenos por WhatsApp.',
     },
     hero: {
-      title: 'Tu negocio atiende y vende',
-      highlight: 'aunque tú estés descansando.',
-      body: 'Creamos software a la medida, bots de WhatsApp con IA y sistemas que conectan tu inventario, tu caja y tus clientes, para que dejes de depender de hojas de cálculo y mensajes sin responder.',
-      ctaPrimary: 'Hablemos de tu proyecto',
-      ctaSecondary: 'Ver proyectos',
+      eyebrow: 'Empresa de desarrollo de software',
+      title: 'Hacemos el software que tu negocio usa',
+      highlight: 'todos los días',
+      body: 'Sistemas POS, ERP y CRM, bots de WhatsApp con IA, páginas web y plataformas a la medida. Los diseñamos, los lanzamos y los mantenemos nosotros.',
+      catalogTitle: 'Lo que hacemos',
+      ctaPrimary: 'Solicitar cotización',
+      ctaSecondary: 'Ver soluciones',
       trust: [
-        'Te explicamos todo sin tecnicismos',
-        'Entregas por etapas',
-        'Acompañamiento después de lanzar',
+        { icon: 'request_quote', text: 'Propuesta con alcance, fechas y precio' },
+        { icon: 'layers', text: 'Entregas por etapas' },
+        { icon: 'support_agent', text: 'Soporte técnico después de lanzar' },
       ],
       chat: {
         name: 'Asistente de tu tienda',
@@ -338,6 +341,107 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
         },
       ],
     },
+    showcase: {
+      eyebrow: 'Productos',
+      title: 'Así se ve el software que entregamos',
+      intro: 'Sistemas reales, listos para usar en tu negocio. Desliza para verlos.',
+      prev: 'Anterior',
+      next: 'Siguiente',
+      goTo: 'Ir a la diapositiva',
+      cta: 'Quiero uno así',
+      /** WhatsApp message; {product} is the product on screen. */
+      ctaMessage: 'Hola Astra Dev, me interesa {product}. ¿Me pueden enviar una cotización?',
+      slides: [
+        {
+          tag: 'Restaurantes · IA',
+          title: 'Table Assistant',
+          description:
+            'Mesero virtual con IA: menú digital, recomendaciones y pedidos desde la mesa.',
+          image: '/projects/table-assistant.jpg',
+          fit: 'contain',
+          icon: 'restaurant',
+          features: [
+            'Menú digital y pedidos desde la mesa',
+            'Recomienda platos con IA',
+            'Responde solo con tu menú real',
+          ],
+        },
+        {
+          tag: 'Atención al cliente',
+          title: 'Bots de WhatsApp con IA',
+          description: 'Responde, agenda y vende 24/7 con la información real de tu negocio.',
+          image: '/projects/chatbot-whatsapp.jpg',
+          fit: 'cover',
+          icon: 'chat',
+          features: [
+            'Atiende 24/7 con la información de tu negocio',
+            'Agenda citas y toma pedidos',
+            'Pasa a una persona cuando hace falta',
+          ],
+        },
+        {
+          tag: 'Comercio',
+          title: 'Sistema POS con inventario',
+          description: 'Caja, facturación e inventario conectados en tiempo real.',
+          image: '/projects/sistema-pos.jpg',
+          fit: 'cover',
+          icon: 'point_of_sale',
+          features: ['Caja y facturación', 'Inventario en tiempo real', 'Reportes del día'],
+        },
+        {
+          tag: 'Gestión',
+          title: 'ERP y reportes',
+          description: 'Ventas, compras e indicadores de toda la empresa en un solo panel.',
+          image: '/services/web.jpg',
+          fit: 'cover',
+          icon: 'monitoring',
+          features: [
+            'Ventas, compras e inventario conectados',
+            'Indicadores de toda la empresa',
+            'Varios usuarios y sucursales',
+          ],
+        },
+        {
+          tag: 'A la medida',
+          title: 'Analítica para tu operación',
+          description: 'Dashboards construidos sobre tus datos para decidir más rápido.',
+          image: '/services/custom.jpg',
+          fit: 'cover',
+          icon: 'insights',
+          features: [
+            'Dashboards sobre tus propios datos',
+            'Reportes de ventas e inventario',
+            'Decisiones con números claros',
+          ],
+        },
+        {
+          tag: 'Ventas en línea',
+          title: 'Páginas web que venden',
+          description: 'Sitios rápidos, bilingües y optimizados para Google.',
+          image: '/projects/dr-cristian-valencia-sitio.jpg',
+          fit: 'contain',
+          icon: 'web',
+          features: [
+            'Rápidas y pensadas para celular',
+            'SEO para aparecer en Google',
+            'Contacto directo por WhatsApp',
+          ],
+        },
+        {
+          tag: 'Logística',
+          title: 'Control de bodegas',
+          description: 'Entradas, salidas y existencias por bodega, sin hojas de cálculo.',
+          image: '/services/inventory.jpg',
+          fit: 'cover',
+          icon: 'warehouse',
+          features: [
+            'Entradas y salidas por bodega',
+            'Existencias en tiempo real',
+            'Alertas de productos por agotarse',
+          ],
+        },
+      ],
+    },
     process: {
       eyebrow: 'Cómo trabajamos',
       title: 'De la idea a tu sistema funcionando, en 4 pasos',
@@ -345,60 +449,80 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       cta: 'Empezar con el paso 1',
       steps: [
         {
+          icon: 'forum',
           title: 'Hablamos',
           description:
             'Nos cuentas cómo funciona tu negocio y qué quieres resolver, por WhatsApp o en una llamada.',
+          deliverable: 'Diagnóstico sin costo',
         },
         {
+          icon: 'request_quote',
           title: 'Te proponemos',
           description: 'Recibes una propuesta con alcance, etapas y precio antes de empezar.',
+          deliverable: 'Propuesta por escrito',
         },
         {
+          icon: 'construction',
           title: 'Construimos por etapas',
           description:
             'Ves avances reales, das tu opinión y empiezas a usar partes del sistema desde temprano.',
+          deliverable: 'Avances que puedes usar',
         },
         {
+          icon: 'rocket_launch',
           title: 'Lanzamos y acompañamos',
           description: 'Lo ponemos en marcha con tu equipo y seguimos mejorándolo contigo.',
+          deliverable: 'Soporte continuo',
         },
       ],
     },
     about: {
-      eyebrow: 'Astra Dev',
-      title: 'Convertimos ideas en resultados.',
-      body: 'Tecnología para negocios reales. Acompañamos cada etapa del proyecto: desde la idea hasta un sistema que crece contigo y genera resultados medibles.',
+      eyebrow: 'Por qué AstraDev',
+      title: 'Una empresa de software que responde por lo que entrega.',
+      body: 'Somos un equipo dedicado a construir y operar software para negocios. Trabajamos con propuesta formal, entregas medibles y soporte continuo, para que tengas un aliado tecnológico y no solo un proveedor.',
+      cta: 'Hablar con un asesor',
       stack: 'Tecnologías que usamos',
       pillars: [
         {
-          icon: 'verified',
-          title: 'Tecnología confiable',
-          description: 'Software estable, seguro y listo para operar el día a día de tu empresa.',
+          icon: 'code',
+          title: 'Desarrollo propio',
+          description:
+            'Diseñamos, programamos y mantenemos cada sistema con nuestro equipo. Sin plantillas ni intermediarios.',
         },
         {
-          icon: 'group',
-          title: 'Acompañamiento en cada etapa',
-          description: 'No entregamos y desaparecemos: te ayudamos a implementar, medir y mejorar.',
+          icon: 'request_quote',
+          title: 'Acuerdos claros',
+          description:
+            'Antes de empezar recibes por escrito el alcance, las etapas, las fechas y el precio.',
         },
         {
-          icon: 'rocket_launch',
-          title: 'Enfocados en resultados',
-          description: 'Diseñado para crecer contigo: más ventas, mejor control y menos fricción.',
+          icon: 'deployed_code',
+          title: 'Productos propios en operación',
+          description:
+            'Además de proyectos a la medida, operamos nuestros propios productos, como Table Assistant y nuestro sistema de inventario.',
+        },
+        {
+          icon: 'support_agent',
+          title: 'Soporte después de lanzar',
+          description:
+            'Seguimos contigo con ajustes, mejoras y soporte técnico cuando el sistema ya está en uso.',
         },
       ],
     },
     projects: {
-      eyebrow: 'Proyectos',
-      title: 'Lo que hemos construido',
-      note: 'Hecho para negocios reales',
+      eyebrow: 'Clientes',
       includes: 'Incluye',
-      spec: 'Quiero algo así',
+      spec: 'Cotizar algo similar',
       live: 'Ver sitio en vivo',
       clientBadge: 'Cliente real',
       productBadge: 'Producto propio',
       offerBadge: 'Solución',
-      items: [
-        {
+      delivered: 'Lo que entregamos',
+      nextTitle: 'Tu negocio puede ser el siguiente',
+      nextBody: 'Cuéntanos qué necesitas y te respondemos con una propuesta clara.',
+      nextCta: 'Solicitar cotización',
+      items: {
+        'dr-cristian': {
           kind: 'client',
           code: 'SALUD // 01',
           sector: 'Odontología · Armenia, Quindío',
@@ -416,12 +540,13 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           image: '/projects/dr-cristian-valencia-sitio.jpg',
           imageAlt: 'Sitio web del Dr. Cristian Valencia en un portátil y un celular',
           imageFit: 'contain',
+          cover: '/projects/dr-cristian-valencia-home.jpg',
           liveUrl: 'https://drcristianvalencia.com/',
           href: whatsappUrl(
             'Hola Astra Dev, vi el sitio del Dr. Cristian Valencia y quiero una página web para mi negocio.',
           ),
         },
-        {
+        'table-assistant': {
           kind: 'product',
           code: 'RESTAURANTES // 02',
           sector: 'Restaurantes · Producto SaaS',
@@ -441,7 +566,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
             'Table Assistant en un portátil y un celular mostrando el menú y el asistente de mesa',
           href: whatsappUrl('Hola Astra Dev, me interesa Table Assistant para mi restaurante.'),
         },
-        {
+        chatbot: {
           kind: 'offer',
           code: 'IA // 03',
           sector: 'Atención al cliente',
@@ -462,7 +587,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           imageAnchor: 'center',
           href: whatsappUrl('Hola Astra Dev, quiero un chatbot con IA para mi negocio.'),
         },
-        {
+        pos: {
           kind: 'offer',
           code: 'COMERCIO // 04',
           sector: 'Ventas e inventario',
@@ -483,7 +608,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           imageAnchor: 'right',
           href: whatsappUrl('Hola Astra Dev, quiero cotizar un sistema POS con inventario.'),
         },
-      ],
+      },
     },
     faq: {
       eyebrow: 'Preguntas frecuentes',
@@ -926,9 +1051,9 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
     footer: {
       blurb:
-        'Software a la medida e inteligencia artificial para negocios reales. Ideas que construyen futuro.',
-      explore: 'Explorar',
-      solutions: 'Soluciones',
+        'Diseñamos, lanzamos y mantenemos software para negocios: POS, bots de WhatsApp con IA, web y sistemas a la medida.',
+      solutions: 'Servicios',
+      company: 'Empresa',
       contact: 'Contacto',
       rights: 'Todos los derechos reservados.',
       proposal: 'Cotizar por WhatsApp',
@@ -954,13 +1079,14 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
   },
   en: {
-    title: 'AstraDev — Custom Software and Artificial Intelligence',
+    title: 'AstraDev — Software Development and Artificial Intelligence Company',
     nav: [
-      { label: 'Work', fragment: 'proyectos' },
-      { label: 'Solutions', fragment: 'servicios' },
+      { label: 'Services', fragment: 'servicios' },
+      { label: 'Products', fragment: 'productos' },
+      { label: 'About us', fragment: 'empresa' },
       { label: 'AI', fragment: 'ia' },
+      { label: 'Clients', fragment: 'proyectos' },
       { label: 'Process', fragment: 'proceso' },
-      { label: 'FAQ', fragment: 'preguntas' },
       { label: 'Contact', fragment: 'contacto' },
     ],
     header: {
@@ -1003,15 +1129,17 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       rateLimited: 'I’m getting a lot of questions. Wait a moment or message us on WhatsApp.',
     },
     hero: {
-      title: 'Your business answers and sells',
-      highlight: 'even while you rest.',
-      body: 'We build custom software, AI-powered WhatsApp bots and systems that connect your inventory, your register and your customers, so you stop depending on spreadsheets and unanswered messages.',
-      ctaPrimary: 'Let’s talk about your project',
-      ctaSecondary: 'See our work',
+      eyebrow: 'Software development company',
+      title: 'We build the software your business uses',
+      highlight: 'every day',
+      body: 'POS, ERP and CRM systems, AI WhatsApp bots, websites and custom platforms. We design them, launch them and keep them running.',
+      catalogTitle: 'What we build',
+      ctaPrimary: 'Request a quote',
+      ctaSecondary: 'See solutions',
       trust: [
-        'We explain everything in plain words',
-        'Delivered in stages',
-        'Support after launch',
+        { icon: 'request_quote', text: 'Proposal with scope, dates and price' },
+        { icon: 'layers', text: 'Delivered in stages' },
+        { icon: 'support_agent', text: 'Technical support after launch' },
       ],
       chat: {
         name: 'Your store assistant',
@@ -1287,6 +1415,107 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
         },
       ],
     },
+    showcase: {
+      eyebrow: 'Products',
+      title: 'This is the software we deliver',
+      intro: 'Real systems, ready to use in your business. Swipe to see them.',
+      prev: 'Previous',
+      next: 'Next',
+      goTo: 'Go to slide',
+      cta: 'I want one like this',
+      /** WhatsApp message; {product} is the product on screen. */
+      ctaMessage: "Hi Astra Dev, I'm interested in {product}. Could you send me a quote?",
+      slides: [
+        {
+          tag: 'Restaurants · AI',
+          title: 'Table Assistant',
+          description:
+            'AI virtual waiter: digital menu, recommendations and orders from the table.',
+          image: '/projects/table-assistant.jpg',
+          fit: 'contain',
+          icon: 'restaurant',
+          features: [
+            'Digital menu and table-side ordering',
+            'AI dish recommendations',
+            'Answers only from your real menu',
+          ],
+        },
+        {
+          tag: 'Customer service',
+          title: 'AI WhatsApp bots',
+          description: 'Answers, books and sells 24/7 with your business’s real information.',
+          image: '/projects/chatbot-whatsapp.jpg',
+          fit: 'cover',
+          icon: 'chat',
+          features: [
+            'Answers 24/7 with your business information',
+            'Books appointments and takes orders',
+            'Hands over to a person when needed',
+          ],
+        },
+        {
+          tag: 'Retail',
+          title: 'POS with inventory',
+          description: 'Register, invoicing and inventory connected in real time.',
+          image: '/projects/sistema-pos.jpg',
+          fit: 'cover',
+          icon: 'point_of_sale',
+          features: ['Register and invoicing', 'Real-time inventory', 'Daily reports'],
+        },
+        {
+          tag: 'Management',
+          title: 'ERP and reports',
+          description: 'Company-wide sales, purchasing and KPIs in a single dashboard.',
+          image: '/services/web.jpg',
+          fit: 'cover',
+          icon: 'monitoring',
+          features: [
+            'Sales, purchasing and inventory connected',
+            'Company-wide KPIs',
+            'Multiple users and branches',
+          ],
+        },
+        {
+          tag: 'Custom',
+          title: 'Analytics for your operation',
+          description: 'Dashboards built on your data so you decide faster.',
+          image: '/services/custom.jpg',
+          fit: 'cover',
+          icon: 'insights',
+          features: [
+            'Dashboards on your own data',
+            'Sales and inventory reports',
+            'Decisions backed by clear numbers',
+          ],
+        },
+        {
+          tag: 'Online sales',
+          title: 'Websites that sell',
+          description: 'Fast, bilingual sites optimized for Google.',
+          image: '/projects/dr-cristian-valencia-sitio.jpg',
+          fit: 'contain',
+          icon: 'web',
+          features: [
+            'Fast and built for mobile',
+            'SEO to show up on Google',
+            'Direct contact through WhatsApp',
+          ],
+        },
+        {
+          tag: 'Logistics',
+          title: 'Warehouse control',
+          description: 'Stock in, stock out and levels per warehouse, no spreadsheets.',
+          image: '/services/inventory.jpg',
+          fit: 'cover',
+          icon: 'warehouse',
+          features: [
+            'Stock in and out per warehouse',
+            'Real-time stock levels',
+            'Low-stock alerts',
+          ],
+        },
+      ],
+    },
     process: {
       eyebrow: 'How we work',
       title: 'From idea to a working system, in 4 steps',
@@ -1294,61 +1523,79 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       cta: 'Start with step 1',
       steps: [
         {
+          icon: 'forum',
           title: 'We talk',
           description:
             'You tell us how your business works and what you want to solve, on WhatsApp or a call.',
+          deliverable: 'Free assessment',
         },
         {
+          icon: 'request_quote',
           title: 'We propose',
           description: 'You get a proposal with scope, stages, and price before any work starts.',
+          deliverable: 'Written proposal',
         },
         {
+          icon: 'construction',
           title: 'We build in stages',
           description:
             'You see real progress, give feedback, and start using parts of the system early.',
+          deliverable: 'Progress you can use',
         },
         {
+          icon: 'rocket_launch',
           title: 'We launch and support',
           description: 'We roll it out with your team and keep improving it with you.',
+          deliverable: 'Ongoing support',
         },
       ],
     },
     about: {
-      eyebrow: 'Astra Dev',
-      title: 'We turn ideas into results.',
-      body: 'Technology for real businesses. We walk with you from the idea to a system that grows with you and delivers measurable results.',
+      eyebrow: 'Why AstraDev',
+      title: 'A software company that stands behind what it delivers.',
+      body: 'We are a team dedicated to building and running software for businesses. We work with a formal proposal, measurable deliveries and ongoing support, so you get a technology partner, not just a vendor.',
+      cta: 'Talk to an advisor',
       stack: 'Technologies we use',
       pillars: [
         {
-          icon: 'verified',
-          title: 'Reliable technology',
-          description: 'Stable, secure software ready for your company’s daily operation.',
-        },
-        {
-          icon: 'group',
-          title: 'Support at every stage',
+          icon: 'code',
+          title: 'In-house development',
           description:
-            'We don’t hand it over and disappear: we help you implement, measure, and improve.',
+            'We design, code and maintain every system with our own team. No templates, no middlemen.',
         },
         {
-          icon: 'rocket_launch',
-          title: 'Results first',
-          description: 'Built to grow with you: more sales, better control, less friction.',
+          icon: 'request_quote',
+          title: 'Clear agreements',
+          description: 'Before we start, you get the scope, stages, dates and price in writing.',
+        },
+        {
+          icon: 'deployed_code',
+          title: 'Our own products, live',
+          description:
+            'Beyond custom projects, we run our own products, such as Table Assistant and our inventory system.',
+        },
+        {
+          icon: 'support_agent',
+          title: 'Support after launch',
+          description:
+            'We stay with you for adjustments, improvements and technical support once the system is in use.',
         },
       ],
     },
     projects: {
-      eyebrow: 'Work',
-      title: 'What we have built',
-      note: 'Made for real businesses',
+      eyebrow: 'Clients',
       includes: 'Includes',
-      spec: 'I want something like this',
+      spec: 'Quote something similar',
       live: 'See the live site',
       clientBadge: 'Real client',
       productBadge: 'Our product',
       offerBadge: 'Solution',
-      items: [
-        {
+      delivered: 'What we delivered',
+      nextTitle: 'Your business could be next',
+      nextBody: 'Tell us what you need and we will reply with a clear proposal.',
+      nextCta: 'Request a quote',
+      items: {
+        'dr-cristian': {
           kind: 'client',
           code: 'HEALTH // 01',
           sector: 'Dentistry · Armenia, Colombia',
@@ -1366,12 +1613,13 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           image: '/projects/dr-cristian-valencia-sitio.jpg',
           imageAlt: 'Dr. Cristian Valencia’s website on a laptop and a phone',
           imageFit: 'contain',
+          cover: '/projects/dr-cristian-valencia-home.jpg',
           liveUrl: 'https://drcristianvalencia.com/',
           href: whatsappUrl(
             'Hi Astra Dev, I saw Dr. Cristian Valencia’s website and I would like a website for my business.',
           ),
         },
-        {
+        'table-assistant': {
           kind: 'product',
           code: 'RESTAURANTS // 02',
           sector: 'Restaurants · SaaS product',
@@ -1391,7 +1639,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
             'Table Assistant on a laptop and a phone showing the menu and the table assistant',
           href: whatsappUrl('Hi Astra Dev, I am interested in Table Assistant for my restaurant.'),
         },
-        {
+        chatbot: {
           kind: 'offer',
           code: 'AI // 03',
           sector: 'Customer support',
@@ -1411,7 +1659,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           imageAnchor: 'center',
           href: whatsappUrl('Hi Astra Dev, I would like an AI chatbot for my business.'),
         },
-        {
+        pos: {
           kind: 'offer',
           code: 'RETAIL // 04',
           sector: 'Sales and inventory',
@@ -1432,7 +1680,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           imageAnchor: 'right',
           href: whatsappUrl('Hi Astra Dev, I would like a quote for a POS system with inventory.'),
         },
-      ],
+      },
     },
     faq: {
       eyebrow: 'FAQ',
@@ -1867,9 +2115,10 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       },
     },
     footer: {
-      blurb: 'Custom software and AI for real businesses. Ideas that build the future.',
-      explore: 'Explore',
-      solutions: 'Solutions',
+      blurb:
+        'We design, launch and maintain software for businesses: POS, AI WhatsApp bots, web and custom systems.',
+      solutions: 'Services',
+      company: 'Company',
       contact: 'Contact',
       rights: 'All rights reserved.',
       proposal: 'Get a quote on WhatsApp',
@@ -1896,13 +2145,14 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
   },
   pt: {
-    title: 'AstraDev — Software sob medida e Inteligência Artificial',
+    title: 'AstraDev — Empresa de desenvolvimento de software e inteligência artificial',
     nav: [
-      { label: 'Projetos', fragment: 'proyectos' },
-      { label: 'Soluções', fragment: 'servicios' },
+      { label: 'Serviços', fragment: 'servicios' },
+      { label: 'Produtos', fragment: 'productos' },
+      { label: 'Sobre nós', fragment: 'empresa' },
       { label: 'IA', fragment: 'ia' },
+      { label: 'Clientes', fragment: 'proyectos' },
       { label: 'Processo', fragment: 'proceso' },
-      { label: 'Perguntas', fragment: 'preguntas' },
       { label: 'Contato', fragment: 'contacto' },
     ],
     header: {
@@ -1945,15 +2195,17 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
         'Estou recebendo muitas perguntas. Espere um pouco ou fale com a gente pelo WhatsApp.',
     },
     hero: {
-      title: 'Seu negócio atende e vende',
-      highlight: 'mesmo quando você está descansando.',
-      body: 'Criamos software sob medida, bots de WhatsApp com IA e sistemas que conectam seu estoque, seu caixa e seus clientes, para você deixar de depender de planilhas e mensagens sem resposta.',
-      ctaPrimary: 'Vamos falar do seu projeto',
-      ctaSecondary: 'Ver projetos',
+      eyebrow: 'Empresa de desenvolvimento de software',
+      title: 'Fazemos o software que o seu negócio usa',
+      highlight: 'todos os dias',
+      catalogTitle: 'O que fazemos',
+      body: 'Sistemas PDV, ERP e CRM, bots de WhatsApp com IA, sites e plataformas sob medida. Nós projetamos, lançamos e mantemos.',
+      ctaPrimary: 'Solicitar orçamento',
+      ctaSecondary: 'Ver soluções',
       trust: [
-        'Explicamos tudo sem termos técnicos',
-        'Entregas por etapas',
-        'Acompanhamento depois do lançamento',
+        { icon: 'request_quote', text: 'Proposta com escopo, prazos e preço' },
+        { icon: 'layers', text: 'Entregas por etapas' },
+        { icon: 'support_agent', text: 'Suporte técnico depois do lançamento' },
       ],
       chat: {
         name: 'Assistente da sua loja',
@@ -2231,6 +2483,106 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
         },
       ],
     },
+    showcase: {
+      eyebrow: 'Produtos',
+      title: 'Assim é o software que entregamos',
+      intro: 'Sistemas reais, prontos para usar no seu negócio. Deslize para ver.',
+      prev: 'Anterior',
+      next: 'Próximo',
+      goTo: 'Ir para o slide',
+      cta: 'Quero um assim',
+      /** WhatsApp message; {product} is the product on screen. */
+      ctaMessage: 'Olá Astra Dev, tenho interesse em {product}. Podem me enviar um orçamento?',
+      slides: [
+        {
+          tag: 'Restaurantes · IA',
+          title: 'Table Assistant',
+          description: 'Garçom virtual com IA: cardápio digital, recomendações e pedidos na mesa.',
+          image: '/projects/table-assistant.jpg',
+          fit: 'contain',
+          icon: 'restaurant',
+          features: [
+            'Cardápio digital e pedidos na mesa',
+            'Recomenda pratos com IA',
+            'Responde só com o seu cardápio real',
+          ],
+        },
+        {
+          tag: 'Atendimento',
+          title: 'Bots de WhatsApp com IA',
+          description: 'Responde, agenda e vende 24/7 com as informações reais do seu negócio.',
+          image: '/projects/chatbot-whatsapp.jpg',
+          fit: 'cover',
+          icon: 'chat',
+          features: [
+            'Atende 24/7 com as informações do seu negócio',
+            'Agenda horários e recebe pedidos',
+            'Passa para uma pessoa quando precisa',
+          ],
+        },
+        {
+          tag: 'Comércio',
+          title: 'Sistema PDV com estoque',
+          description: 'Caixa, faturamento e estoque conectados em tempo real.',
+          image: '/projects/sistema-pos.jpg',
+          fit: 'cover',
+          icon: 'point_of_sale',
+          features: ['Caixa e faturamento', 'Estoque em tempo real', 'Relatórios do dia'],
+        },
+        {
+          tag: 'Gestão',
+          title: 'ERP e relatórios',
+          description: 'Vendas, compras e indicadores de toda a empresa em um só painel.',
+          image: '/services/web.jpg',
+          fit: 'cover',
+          icon: 'monitoring',
+          features: [
+            'Vendas, compras e estoque conectados',
+            'Indicadores de toda a empresa',
+            'Vários usuários e filiais',
+          ],
+        },
+        {
+          tag: 'Sob medida',
+          title: 'Análise para a sua operação',
+          description: 'Dashboards construídos sobre os seus dados para decidir mais rápido.',
+          image: '/services/custom.jpg',
+          fit: 'cover',
+          icon: 'insights',
+          features: [
+            'Dashboards com os seus próprios dados',
+            'Relatórios de vendas e estoque',
+            'Decisões com números claros',
+          ],
+        },
+        {
+          tag: 'Vendas online',
+          title: 'Sites que vendem',
+          description: 'Sites rápidos, bilíngues e otimizados para o Google.',
+          image: '/projects/dr-cristian-valencia-sitio.jpg',
+          fit: 'contain',
+          icon: 'web',
+          features: [
+            'Rápidos e pensados para celular',
+            'SEO para aparecer no Google',
+            'Contato direto pelo WhatsApp',
+          ],
+        },
+        {
+          tag: 'Logística',
+          title: 'Controle de armazéns',
+          description: 'Entradas, saídas e saldos por armazém, sem planilhas.',
+          image: '/services/inventory.jpg',
+          fit: 'cover',
+          icon: 'warehouse',
+          features: [
+            'Entradas e saídas por armazém',
+            'Saldos em tempo real',
+            'Alertas de produtos acabando',
+          ],
+        },
+      ],
+    },
     process: {
       eyebrow: 'Como trabalhamos',
       title: 'Da ideia ao seu sistema funcionando, em 4 passos',
@@ -2238,60 +2590,80 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
       cta: 'Começar pelo passo 1',
       steps: [
         {
+          icon: 'forum',
           title: 'Conversamos',
           description:
             'Você conta como seu negócio funciona e o que quer resolver, pelo WhatsApp ou em uma chamada.',
+          deliverable: 'Diagnóstico sem custo',
         },
         {
+          icon: 'request_quote',
           title: 'Fazemos a proposta',
           description: 'Você recebe uma proposta com escopo, etapas e preço antes de começar.',
+          deliverable: 'Proposta por escrito',
         },
         {
+          icon: 'construction',
           title: 'Construímos por etapas',
           description:
             'Você vê avanços reais, dá sua opinião e começa a usar partes do sistema desde cedo.',
+          deliverable: 'Avanços que você pode usar',
         },
         {
+          icon: 'rocket_launch',
           title: 'Lançamos e acompanhamos',
           description: 'Colocamos em funcionamento com sua equipe e seguimos melhorando com você.',
+          deliverable: 'Suporte contínuo',
         },
       ],
     },
     about: {
-      eyebrow: 'Astra Dev',
-      title: 'Transformamos ideias em resultados.',
-      body: 'Tecnologia para negócios reais. Acompanhamos cada etapa do projeto: da ideia até um sistema que cresce com você e gera resultados mensuráveis.',
+      eyebrow: 'Por que a AstraDev',
+      title: 'Uma empresa de software que responde pelo que entrega.',
+      body: 'Somos uma equipe dedicada a construir e operar software para negócios. Trabalhamos com proposta formal, entregas mensuráveis e suporte contínuo, para que você tenha um parceiro de tecnologia e não apenas um fornecedor.',
+      cta: 'Falar com um consultor',
       stack: 'Tecnologias que usamos',
       pillars: [
         {
-          icon: 'verified',
-          title: 'Tecnologia confiável',
-          description: 'Software estável, seguro e pronto para o dia a dia da sua empresa.',
+          icon: 'code',
+          title: 'Desenvolvimento próprio',
+          description:
+            'Projetamos, programamos e mantemos cada sistema com a nossa equipe. Sem modelos prontos nem intermediários.',
         },
         {
-          icon: 'group',
-          title: 'Acompanhamento em cada etapa',
-          description: 'Não entregamos e sumimos: ajudamos você a implementar, medir e melhorar.',
+          icon: 'request_quote',
+          title: 'Acordos claros',
+          description:
+            'Antes de começar você recebe por escrito o escopo, as etapas, os prazos e o preço.',
         },
         {
-          icon: 'rocket_launch',
-          title: 'Foco em resultados',
-          description: 'Feito para crescer com você: mais vendas, mais controle e menos atrito.',
+          icon: 'deployed_code',
+          title: 'Produtos próprios em operação',
+          description:
+            'Além de projetos sob medida, operamos nossos próprios produtos, como o Table Assistant e o nosso sistema de estoque.',
+        },
+        {
+          icon: 'support_agent',
+          title: 'Suporte depois do lançamento',
+          description:
+            'Seguimos com você em ajustes, melhorias e suporte técnico quando o sistema já está em uso.',
         },
       ],
     },
     projects: {
-      eyebrow: 'Projetos',
-      title: 'O que já construímos',
-      note: 'Feito para negócios reais',
+      eyebrow: 'Clientes',
       includes: 'Inclui',
-      spec: 'Quero algo assim',
+      spec: 'Orçar algo parecido',
       live: 'Ver site no ar',
       clientBadge: 'Cliente real',
       productBadge: 'Produto próprio',
       offerBadge: 'Solução',
-      items: [
-        {
+      delivered: 'O que entregamos',
+      nextTitle: 'Seu negócio pode ser o próximo',
+      nextBody: 'Conte o que você precisa e respondemos com uma proposta clara.',
+      nextCta: 'Solicitar orçamento',
+      items: {
+        'dr-cristian': {
           kind: 'client',
           code: 'SAÚDE // 01',
           sector: 'Odontologia · Armenia, Colômbia',
@@ -2309,12 +2681,13 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           image: '/projects/dr-cristian-valencia-sitio.jpg',
           imageAlt: 'Site do Dr. Cristian Valencia em um notebook e um celular',
           imageFit: 'contain',
+          cover: '/projects/dr-cristian-valencia-home.jpg',
           liveUrl: 'https://drcristianvalencia.com/',
           href: whatsappUrl(
             'Olá Astra Dev, vi o site do Dr. Cristian Valencia e quero um site para o meu negócio.',
           ),
         },
-        {
+        'table-assistant': {
           kind: 'product',
           code: 'RESTAURANTES // 02',
           sector: 'Restaurantes · Produto SaaS',
@@ -2336,7 +2709,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
             'Olá Astra Dev, tenho interesse no Table Assistant para o meu restaurante.',
           ),
         },
-        {
+        chatbot: {
           kind: 'offer',
           code: 'IA // 03',
           sector: 'Atendimento ao cliente',
@@ -2357,7 +2730,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           imageAnchor: 'center',
           href: whatsappUrl('Olá Astra Dev, quero um chatbot com IA para o meu negócio.'),
         },
-        {
+        pos: {
           kind: 'offer',
           code: 'COMÉRCIO // 04',
           sector: 'Vendas e estoque',
@@ -2378,7 +2751,7 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
           imageAnchor: 'right',
           href: whatsappUrl('Olá Astra Dev, quero um orçamento de sistema PDV com estoque.'),
         },
-      ],
+      },
     },
     faq: {
       eyebrow: 'Perguntas frequentes',
@@ -2820,9 +3193,9 @@ export const TRANSLATIONS: Record<Lang, AppCopy> = {
     },
     footer: {
       blurb:
-        'Software sob medida e inteligência artificial para negócios reais. Ideias que constroem o futuro.',
-      explore: 'Explorar',
-      solutions: 'Soluções',
+        'Projetamos, lançamos e mantemos software para negócios: PDV, bots de WhatsApp com IA, web e sistemas sob medida.',
+      solutions: 'Serviços',
+      company: 'Empresa',
       contact: 'Contato',
       rights: 'Todos os direitos reservados.',
       proposal: 'Orçamento pelo WhatsApp',

@@ -1,0 +1,176 @@
+@let copy = i18n.copy().showcase;
+<section
+  id="productos"
+  class="relative w-full overflow-hidden border-t border-outline-variant py-12 sm:py-16 lg:py-12"
+>
+
+  <div class="mx-auto max-w-[1440px] px-margin-mobile md:px-margin-tablet lg:px-margin">
+    <div class="mx-auto mb-10 text-center lg:mb-8">
+      <p class="mb-2 font-body-md text-body-md font-semibold text-accent">{{ copy.eyebrow }}</p>
+      <h2 class="section-title">{{ copy.title }}</h2>
+      <p class="section-lede mx-auto mt-3">{{ copy.intro }}</p>
+    </div>
+
+    <div
+      class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
+      (mouseenter)="setPaused(true)"
+      (mouseleave)="setPaused(false)"
+      (focusin)="setPaused(true)"
+      (focusout)="setPaused(false)"
+    >
+      <!-- Stacked deck of screenshots -->
+      <div
+        class="relative order-1 aspect-[16/11] lg:aspect-[16/9] touch-pan-y outline-none select-none lg:order-2 lg:col-span-7"
+        role="region"
+        aria-roledescription="carousel"
+        [attr.aria-label]="copy.title"
+        tabindex="0"
+        (pointerdown)="pointerDown($event)"
+        (pointerup)="pointerUp($event)"
+        (keydown.arrowleft)="prev()"
+        (keydown.arrowright)="next()"
+      >
+        @for (slide of slides(); track slide.title; let i = $index) {
+          <figure
+            data-slide
+            class="absolute bottom-0 left-0 m-0 h-[86%] w-[88%] origin-bottom-left overflow-hidden rounded-3xl border border-outline-variant shadow-2xl shadow-black/50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            [class]="slide.fit === 'contain' ? 'bg-[#e9edf2]' : 'bg-surface-container'"
+            [style]="slideStyle(i)"
+            [attr.aria-hidden]="depth(i) !== 0"
+          >
+            <img
+              class="h-full w-full"
+              [class]="slide.fit === 'contain' ? 'object-contain p-2 sm:p-6' : 'object-cover'"
+              [src]="slide.image"
+              [alt]="slide.title"
+              draggable="false"
+              [attr.loading]="i < 3 ? 'eager' : 'lazy'"
+            />
+            <figcaption
+              class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/55 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white uppercase backdrop-blur sm:top-4 sm:left-4 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[12px]"
+            >
+              <span
+                class="material-symbols-outlined text-[14px] sm:text-[16px]"
+                aria-hidden="true"
+                >{{ slide.icon }}</span
+              >
+              {{ slide.tag }}
+            </figcaption>
+          </figure>
+        }
+      </div>
+
+      <!-- Details of the product on screen -->
+      <div class="order-2 lg:order-1 lg:col-span-5" data-product-detail aria-live="polite">
+        @for (slide of [current()]; track index()) {
+          <div class="motion-safe:animate-rise">
+            <div class="mb-4 flex items-center gap-4">
+              <span
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container text-accent"
+                aria-hidden="true"
+              >
+                <span class="material-symbols-outlined text-[28px]">{{ slide.icon }}</span>
+              </span>
+              <span class="font-display text-body-md font-semibold tabular-nums text-outline">
+                <span class="text-primary">{{ pad(index() + 1) }}</span> /
+                {{ pad(slides().length) }}
+              </span>
+            </div>
+            <h3
+              class="mb-4 font-display text-[1.75rem] leading-tight font-semibold tracking-tight text-primary sm:text-[2.25rem]"
+            >
+              {{ slide.title }}
+            </h3>
+            <p class="mb-6 font-body-lg text-body-lg text-on-surface-variant">
+              {{ slide.description }}
+            </p>
+            <ul class="mb-6 flex flex-col gap-2.5">
+              @for (feature of slide.features; track feature) {
+                <li class="flex items-start gap-3 font-body-md text-body-md text-on-surface">
+                  <span
+                    class="material-symbols-outlined mt-px text-[20px] text-accent"
+                    aria-hidden="true"
+                    >check_circle</span
+                  >
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            class="btn-brand inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 font-body-md text-body-md font-semibold"
+            [href]="ctaHref()"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-whatsapp-icon [size]="20" />
+            {{ copy.cta }}
+          </a>
+          <button
+            type="button"
+            class="flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant text-primary transition hover:border-accent hover:bg-surface-container"
+            (click)="prev()"
+            [attr.aria-label]="copy.prev"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <button
+            type="button"
+            class="flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant text-primary transition hover:border-accent hover:bg-surface-container"
+            (click)="next()"
+            [attr.aria-label]="copy.next"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Every product at a glance; the active one shows how long until the next -->
+    <div
+      class="-mx-margin-mobile mt-10 flex snap-x gap-x-6 overflow-x-auto border-b border-outline-variant px-margin-mobile md:mx-0 md:px-0 lg:mt-8 lg:grid lg:grid-cols-7 lg:gap-x-3 lg:overflow-visible"
+      role="tablist"
+      [attr.aria-label]="copy.title"
+    >
+      @for (slide of slides(); track slide.title; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          data-product-tab
+          class="relative -mb-px inline-flex min-h-14 shrink-0 snap-start items-center gap-2 border-b-2 px-1 text-left whitespace-nowrap transition-colors duration-300 lg:min-w-0 lg:whitespace-normal"
+          [class]="
+            i === index()
+              ? 'border-accent/30 text-primary'
+              : 'border-transparent text-on-surface-variant hover:text-primary'
+          "
+          [attr.aria-selected]="i === index()"
+          (click)="go(i)"
+        >
+          <span
+            class="material-symbols-outlined shrink-0 text-[22px]"
+            [class.text-accent]="i === index()"
+            aria-hidden="true"
+            >{{ slide.icon }}</span
+          >
+          <span data-tab-label class="font-body-sm text-body-sm leading-tight font-semibold">{{
+            slide.title
+          }}</span>
+          @if (i === index()) {
+            @for (run of [cycle()]; track run) {
+              <span
+                class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-accent motion-safe:animate-grow"
+                [style.animation-duration]="autoplayMs + 'ms'"
+                [style.animation-play-state]="stopped() ? 'paused' : 'running'"
+                (animationend)="next()"
+                aria-hidden="true"
+              ></span>
+            }
+          }
+        </button>
+      }
+    </div>
+  </div>
+</section>

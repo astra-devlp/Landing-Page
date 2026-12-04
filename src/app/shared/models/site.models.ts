@@ -31,8 +31,11 @@ export interface AiCapability {
 }
 
 export interface ProcessStep {
+  icon: string;
   title: string;
   description: string;
+  /** What the client walks away with from this step. */
+  deliverable: string;
 }
 
 export interface AboutPillar {
@@ -40,6 +43,9 @@ export interface AboutPillar {
   title: string;
   description: string;
 }
+
+/** Stable key of a project, shared by every language. */
+export type ProjectId = 'dr-cristian' | 'table-assistant' | 'chatbot' | 'pos';
 
 export interface ProjectItem {
   kind: 'client' | 'product' | 'offer';
@@ -52,6 +58,8 @@ export interface ProjectItem {
   imageAlt: string;
   imageFit?: 'cover' | 'contain';
   imageAnchor?: 'center' | 'right';
+  /** Wide screenshot for the clients section, when it differs from `image`. */
+  cover?: string;
   href: string;
   liveUrl?: string;
 }

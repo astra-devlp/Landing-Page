@@ -6,6 +6,7 @@ import {
   FaqItem,
   NavLink,
   ProcessStep,
+  ProjectId,
   ProjectItem,
   SectorItem,
   ServiceGroup,
@@ -138,12 +139,14 @@ export interface AppCopy {
     rateLimited: string;
   };
   hero: {
+    eyebrow: string;
     title: string;
     highlight: string;
     body: string;
+    catalogTitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    trust: string[];
+    trust: { icon: string; text: string }[];
     chat: {
       name: string;
       status: string;
@@ -197,6 +200,28 @@ export interface AppCopy {
     demoBusiness: string;
     demos: { label: string; icon: string; messages: ChatMessage[] }[];
   };
+  showcase: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    prev: string;
+    next: string;
+    goTo: string;
+    cta: string;
+    /** WhatsApp message; {product} is replaced with the product on screen. */
+    ctaMessage: string;
+    slides: {
+      tag: string;
+      title: string;
+      description: string;
+      image: string;
+      /** 'contain' frames a mock-up on a light backdrop instead of cropping it. */
+      fit: 'cover' | 'contain';
+      icon: string;
+      /** Three short selling points shown beside the screenshot. */
+      features: [string, string, string];
+    }[];
+  };
   process: {
     eyebrow: string;
     title: string;
@@ -208,20 +233,23 @@ export interface AppCopy {
     eyebrow: string;
     title: string;
     body: string;
+    cta: string;
     stack: string;
     pillars: AboutPillar[];
   };
   projects: {
     eyebrow: string;
-    title: string;
-    note: string;
     includes: string;
     spec: string;
     live: string;
     clientBadge: string;
     productBadge: string;
     offerBadge: string;
-    items: ProjectItem[];
+    delivered: string;
+    nextTitle: string;
+    nextBody: string;
+    nextCta: string;
+    items: Record<ProjectId, ProjectItem>;
   };
   faq: {
     eyebrow: string;
@@ -263,8 +291,8 @@ export interface AppCopy {
   };
   footer: {
     blurb: string;
-    explore: string;
     solutions: string;
+    company: string;
     contact: string;
     rights: string;
     proposal: string;

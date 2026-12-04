@@ -9,8 +9,8 @@
   --color-inverse-on-surface: #313032;
   --color-error: #ffb4ab;
   --color-on-secondary: #28313b;
-  --color-surface-container-highest: #292e3d;
-  --color-surface-container-lowest: #07080c;
+  --color-surface-container-highest: #233d43;
+  --color-surface-container-lowest: #091416;
   --color-tertiary-container: #c4e7ff;
   --color-on-tertiary-container: #006c93;
   --color-on-primary: #2f3131;
@@ -18,22 +18,22 @@
   --color-primary-fixed: #e2e2e2;
   --color-secondary-fixed-dim: #bdc8d3;
   --color-inverse-primary: #5d5f5f;
-  --color-on-background: #e8eaf0;
+  --color-on-background: #e9f0ed;
   --color-error-container: #93000a;
-  --color-on-surface-variant: #aab1c2;
+  --color-on-surface-variant: #a5b7b5;
   --color-on-secondary-fixed: #131d25;
-  --color-surface-container-high: #1f2330;
-  --color-surface-dim: #090a10;
+  --color-surface-container-high: #1b3237;
+  --color-surface-dim: #0a1719;
   --color-secondary-container: #3e4852;
-  --color-background: #090a10;
-  --color-outline-variant: #2b3040;
+  --color-background: #0c1b1e;
+  --color-outline-variant: #234045;
   --color-surface-tint: #c6c6c7;
   --color-inverse-surface: #e5e1e4;
   --color-on-primary-fixed-variant: #454747;
-  --color-surface-container: #171a24;
+  --color-surface-container: #14292d;
   --color-tertiary: #ffffff;
   --color-on-tertiary: #00354a;
-  --color-on-surface: #e8eaf0;
+  --color-on-surface: #e9f0ed;
   --color-on-primary-fixed: #1a1c1c;
   --color-tertiary-fixed-dim: #7bd0ff;
   --color-on-error-container: #ffdad6;
@@ -41,27 +41,29 @@
   --color-secondary: #bdc8d3;
   --color-tertiary-fixed: #c4e7ff;
   --color-on-primary-container: #636565;
-  --color-outline: #8a91a3;
+  --color-outline: #7e9593;
   --color-secondary-fixed: #dae3f0;
-  --color-surface-variant: #292e3d;
-  --color-surface-container-low: #11131b;
+  --color-surface-variant: #233d43;
+  --color-surface-container-low: #112326;
   --color-on-tertiary-fixed-variant: #004c69;
   --color-on-tertiary-fixed: #001e2c;
   --color-on-error: #690005;
   --color-on-secondary-fixed-variant: #3e4852;
-  --color-surface: #090a10;
+  --color-surface: #0c1b1e;
   --color-primary-fixed-dim: #c6c6c7;
-  --color-primary: #ffffff;
-  --color-surface-bright: #323849;
-  --color-accent: #7bd0ff;
-  --color-brand-from: #2563eb;
-  --color-brand-to: #7c3aed;
-  --color-brand-solid: #2457d6;
-  --color-brand-text-from: #5ec8ff;
-  --color-brand-text-to: #b197fc;
-  --color-group-manage: #34d399;
-  --color-group-sell: #38bdf8;
-  --color-group-automate: #a78bfa;
+  --color-primary: #f6f9f7;
+  --color-surface-bright: #2b484e;
+  --color-accent: #e0794f;
+  --color-brand-from: #e0794f;
+  --color-brand-to: #e0794f;
+  --color-brand-solid: #e0794f;
+  --color-on-accent: #0c1b1e;
+  --color-mint: #6fb8b0;
+  --color-brand-text-from: #e0794f;
+  --color-brand-text-to: #e0794f;
+  --color-group-manage: #6fb8b0;
+  --color-group-sell: #e0794f;
+  --color-group-automate: #e0794f;
 
   --radius-DEFAULT: 0.5rem;
   --radius-lg: 0.75rem;
@@ -79,20 +81,21 @@
   --spacing-gutter: 1.5rem;
   --spacing-space-xs: 0.25rem;
 
-  --font-headline-md: 'Space Grotesk', sans-serif;
+  --font-headline-md: 'Geist', sans-serif;
   --font-body-lg: 'Geist', sans-serif;
   --font-body-sm: 'Geist', sans-serif;
   --font-body-md: 'Geist', sans-serif;
   --font-label-lg: 'JetBrains Mono', monospace;
-  --font-headline-lg-mobile: 'Space Grotesk', sans-serif;
-  --font-display-xl-mobile: 'Space Grotesk', sans-serif;
+  --font-headline-lg-mobile: 'Geist', sans-serif;
+  --font-display-xl-mobile: 'Geist', sans-serif;
   --font-label-sm: 'JetBrains Mono', monospace;
-  --font-headline-sm: 'Space Grotesk', sans-serif;
-  --font-display-xl: 'Space Grotesk', sans-serif;
-  --font-headline-lg: 'Space Grotesk', sans-serif;
+  --font-headline-sm: 'Geist', sans-serif;
+  --font-display-xl: 'Geist', sans-serif;
+  --font-headline-lg: 'Geist', sans-serif;
   --font-label-md: 'JetBrains Mono', monospace;
   --font-sans: 'Geist', sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
+  --font-display: 'Geist', sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --text-headline-md: 32px;
@@ -113,7 +116,7 @@
 
   --text-label-lg: 14px;
   --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.06em;
+  --text-label-lg--letter-spacing: 0;
   --text-label-lg--font-weight: 500;
 
   --text-headline-lg-mobile: 30px;
@@ -124,11 +127,11 @@
   --text-display-xl-mobile: 40px;
   --text-display-xl-mobile--line-height: 48px;
   --text-display-xl-mobile--letter-spacing: -0.03em;
-  --text-display-xl-mobile--font-weight: 700;
+  --text-display-xl-mobile--font-weight: 600;
 
-  --text-label-sm: 10px;
-  --text-label-sm--line-height: 14px;
-  --text-label-sm--letter-spacing: 0.1em;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0;
   --text-label-sm--font-weight: 500;
 
   --text-headline-sm: 22px;
@@ -138,8 +141,8 @@
 
   --text-display-xl: 72px;
   --text-display-xl--line-height: 80px;
-  --text-display-xl--letter-spacing: -0.04em;
-  --text-display-xl--font-weight: 700;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 600;
 
   --text-headline-lg: 44px;
   --text-headline-lg--line-height: 52px;
@@ -148,7 +151,7 @@
 
   --text-label-md: 12px;
   --text-label-md--line-height: 16px;
-  --text-label-md--letter-spacing: 0.08em;
+  --text-label-md--letter-spacing: 0;
   --text-label-md--font-weight: 500;
 }
 
@@ -174,37 +177,65 @@
 }
 
 html.light {
-  --color-background: #eef1f7;
-  --color-surface: #eef1f7;
-  --color-surface-dim: #eef1f7;
-  --color-surface-bright: #ffffff;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #ffffff;
-  --color-surface-container: #e8ecf4;
-  --color-surface-container-high: #dde3ee;
-  --color-surface-container-highest: #cfd7e5;
-  --color-surface-variant: #dde3ee;
-  --color-on-surface: #0b0e1c;
-  --color-on-surface-variant: #3d4456;
-  --color-on-background: #0b0e1c;
-  --color-primary: #0b0e1c;
+  --color-background: #f4ede3;
+  --color-surface: #f4ede3;
+  --color-surface-dim: #efe6da;
+  --color-surface-bright: #fbf7f1;
+  --color-surface-container-lowest: #fbf7f1;
+  --color-surface-container-low: #fbf7f1;
+  --color-surface-container: #ebe2d5;
+  --color-surface-container-high: #e1d6c6;
+  --color-surface-container-highest: #d4c8b6;
+  --color-surface-variant: #e1d6c6;
+  --color-on-surface: #1b2a2c;
+  --color-on-surface-variant: #4a5c5e;
+  --color-on-background: #1b2a2c;
+  --color-primary: #1b2a2c;
   --color-on-primary: #ffffff;
   --color-primary-fixed: #2f3131;
   --color-on-primary-fixed: #ffffff;
   --color-primary-container: #1a1c1c;
   --color-on-primary-container: #e2e2e2;
-  --color-secondary: #4a5568;
+  --color-secondary: #4a5c5e;
   --color-on-secondary: #ffffff;
-  --color-outline: #5f6678;
-  --color-outline-variant: #d0d7e3;
-  --color-accent: #1d4ed8;
+  --color-outline: #6b7c7d;
+  --color-outline-variant: #d9cebe;
+  --color-accent: #a9441f;
+  --color-brand-solid: #c4552d;
+  --color-on-accent: #ffffff;
+  --color-mint: #2f7a72;
   --color-surface-tint: #5d5f5f;
-  --color-brand-text-from: #1d4ed8;
-  --color-brand-text-to: #7c3aed;
-  --color-group-manage: #047857;
-  --color-group-sell: #0369a1;
-  --color-group-automate: #6d28d9;
-  --hairline: rgb(11 14 28 / 0.12);
+  --color-brand-text-from: #a9441f;
+  --color-brand-text-to: #a9441f;
+  --color-group-manage: #2f7a72;
+  --color-group-sell: #a9441f;
+  --color-group-automate: #a9441f;
+  --hairline: rgb(27 42 44 / 0.12);
+}
+
+/* Closing band: always the deep green, in both themes. */
+.night {
+  --color-background: #0c1b1e;
+  --color-surface: #0c1b1e;
+  --color-surface-dim: #0a1719;
+  --color-surface-bright: #2b484e;
+  --color-surface-container-lowest: #091416;
+  --color-surface-container-low: #0f2a2e;
+  --color-surface-container: #14292d;
+  --color-surface-container-high: #1b3237;
+  --color-surface-container-highest: #233d43;
+  --color-surface-variant: #233d43;
+  --color-on-surface: #e9f0ed;
+  --color-on-surface-variant: #a5b7b5;
+  --color-on-background: #e9f0ed;
+  --color-primary: #f6f9f7;
+  --color-outline: #7e9593;
+  --color-outline-variant: #234045;
+  --color-accent: #e0794f;
+  --color-brand-solid: #e0794f;
+  --color-on-accent: #0c1b1e;
+  --color-mint: #6fb8b0;
+  --hairline: rgb(255 255 255 / 0.09);
 }
 
 /* Kept for the service pages: the accent is a single flat colour, not a gradient. */
@@ -266,14 +297,14 @@ html.light {
 
 /* Primary call to action: one solid brand colour. */
 @utility btn-brand {
-  color: #ffffff;
+  color: var(--color-on-accent);
   background-color: var(--color-brand-solid);
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
 
   &:hover {
-    background-color: #1c47bd;
+    background-color: color-mix(in srgb, var(--color-brand-solid) 88%, var(--color-on-accent));
   }
 
   &:active {
@@ -408,5 +439,70 @@ html.light {
 
   &:hover::after {
     background-color: var(--color-accent);
+  }
+}
+
+/* Slow rule drawn under a progress step; the only looping-free motion left on the home. */
+@theme {
+  --animate-grow: grow var(--grow-duration, 5s) linear both;
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Row of the service catalogue: number, name and a dotted leader, like a till receipt. */
+@utility leader {
+  flex: 1 1 auto;
+  min-width: 1rem;
+  height: 1px;
+  align-self: end;
+  margin-bottom: 0.4em;
+  background-image: radial-gradient(circle, var(--color-outline) 0.75px, transparent 1px);
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* Laptop screens (1280px+ wide): the hero fills the first screen and the catalogue sits at its foot. */
+@media (min-width: 1280px) {
+  .hero-screen {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+  .hero-screen > * {
+    width: 100%;
+  }
+  .hero-screen > .hero-main {
+    flex: 1;
+    align-content: center;
+    padding-top: 4rem;
+  }
+}
+
+/* Short laptop screens, like 1536x864 or 1366x768: tighter type and spacing so the catalogue stays in view. */
+@media (min-width: 1280px) and (max-height: 900px) {
+  .hero-screen > .hero-main {
+    padding-top: 4.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .hero-screen h1 {
+    margin-bottom: 1.25rem;
+    font-size: 3.75rem;
+  }
+  .hero-screen h1 + p {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 760px) {
+  .hero-screen h1 {
+    font-size: 3rem;
   }
 }

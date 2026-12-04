@@ -1,5 +1,4 @@
-import { WhatsappIcon } from '../../../shared/ui/whatsapp-icon/whatsapp-icon';
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Lang, LANGS } from '../../i18n/i18n.models';
 import { I18nService } from '../../i18n/i18n.service';
@@ -10,7 +9,7 @@ import { Flag } from '../../../shared/ui/flag/flag';
 
 @Component({
   selector: 'app-header',
-  imports: [WhatsappIcon, RouterLink, BrandLogo, Flag],
+  imports: [RouterLink, BrandLogo, Flag],
   templateUrl: './header.html',
   styles: ``,
   host: {
@@ -25,6 +24,8 @@ export class Header {
   protected readonly langOpen = signal(false);
   protected readonly langs = LANGS;
   protected readonly scroll = inject(ScrollService);
+  /** The fade behind the bar only appears once the page has started to scroll. */
+  protected readonly scrolled = computed(() => this.scroll.y() > 8);
 
   private readonly langMenu = viewChild.required<ElementRef<HTMLElement>>('langMenu');
 
