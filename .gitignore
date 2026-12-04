@@ -52,4 +52,5 @@ Thumbs.db
 .metrics/
 
 # Local tooling of each developer (Claude Code launch configs, settings)
-.claude/
+.claude/*
+!.claude/skills/
