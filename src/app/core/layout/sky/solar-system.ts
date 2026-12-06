@@ -16,10 +16,10 @@ interface Planet {
 }
 
 const PLANETS: readonly Planet[] = [
-  { kind: 'mercury', orbit: 0.17, size: 2.4, period: 24, phase: 0.6 },
-  { kind: 'venus', orbit: 0.27, size: 3.8, period: 38, phase: 2.9 },
-  { kind: 'earth', orbit: 0.38, size: 4, period: 54, phase: 4.7 },
-  { kind: 'mars', orbit: 0.49, size: 3.2, period: 74, phase: 1.4 },
+  { kind: 'mercury', orbit: 0.17, size: 3.8, period: 24, phase: 0.6 },
+  { kind: 'venus', orbit: 0.27, size: 4.6, period: 38, phase: 2.9 },
+  { kind: 'earth', orbit: 0.38, size: 4.8, period: 54, phase: 4.7 },
+  { kind: 'mars', orbit: 0.49, size: 4.2, period: 74, phase: 1.4 },
   { kind: 'jupiter', orbit: 0.67, size: 9.5, period: 120, phase: 3.6 },
   { kind: 'saturn', orbit: 0.81, size: 8, period: 170, phase: 5.5, ring: true },
   { kind: 'uranus', orbit: 0.92, size: 5.2, period: 220, phase: 0.2 },
@@ -28,10 +28,14 @@ const PLANETS: readonly Planet[] = [
 
 type Rgb = readonly [number, number, number];
 
-/** Sprites are painted at this many times their on-screen size so the surface stays sharp. */
-const SPRITE_SCALE = 3;
 /** Sun radius in px at a 1000px wide system. */
 const SUN_SIZE = 15;
+/** Distance in px between neighbouring dots on a planet and on the sun, and the radius of a lit planet dot. */
+const SPACING = 2.1;
+const SUN_SPACING = 2.2;
+const DOT = 0.9;
+/** Radians per second a planet turns on its axis. */
+const SPIN = 0.22;
 
 function hash(x: number, y: number, z: number, seed: number): number {
   let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177) ^ Math.imul(seed, 362437);
@@ -145,6 +149,45 @@ const SURFACES: Record<Kind, (x: number, y: number, z: number) => Rgb> = {
   },
 };
 
+/** A body as unit-sphere dot positions, each carrying its own surface colour. */
+interface Cloud {
+  n: number;
+  x: Float32Array;
+  y: Float32Array;
+  z: Float32Array;
+  seed: Float32Array;
+  css: string[];
+}
+
+const dotCount = (radius: number, spacing: number) =>
+  Math.max(45, Math.round((4 * Math.PI * radius * radius) / (spacing * spacing)));
+
+/** Scatters dots evenly over a sphere (Fibonacci lattice) and colours each one from the surface function. */
+function cloud(n: number, surface: (x: number, y: number, z: number) => Rgb): Cloud {
+  const c: Cloud = {
+    n,
+    x: new Float32Array(n),
+    y: new Float32Array(n),
+    z: new Float32Array(n),
+    seed: new Float32Array(n),
+    css: [],
+  };
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (2 * (i + 0.5)) / n;
+    const ring = Math.sqrt(1 - y * y);
+    const x = Math.cos(i * golden) * ring;
+    const z = Math.sin(i * golden) * ring;
+    const [r, g, b] = surface(x, y, z);
+    c.x[i] = x;
+    c.y[i] = y;
+    c.z[i] = z;
+    c.seed[i] = hash(i, n, 3, 99);
+    c.css.push(`rgb(${Math.min(255, Math.round(r * 1.1))},${Math.min(255, Math.round(g * 1.1))},${Math.min(255, Math.round(b * 1.1))})`);
+  }
+  return c;
+}
+
 /** Plasma colours from the cooler red-orange lanes to the white-hot patches. */
 const SUN_RAMP: readonly Rgb[] = [
   [176, 34, 8],
@@ -168,36 +211,105 @@ function sunSurface(x: number, y: number, z: number): Rgb {
   const flow = fbm(x * 4.5 + w, y * 4.5 + w, z * 4.5 + w, 82, 5);
   const veins = 1 - Math.abs(2 * fbm(x * 8 + w, y * 8, z * 8 - w, 83, 4) - 1);
   const patches = smooth(0.5, 0.82, fbm(x * 2 + 4, y * 2, z * 2, 84, 3));
-  const t = smooth(0.25, 0.75, flow) * 0.62 + veins * 0.26 + patches * 0.32 - 0.05;
+  const t = smooth(0.25, 0.75, flow) * 0.62 + veins * 0.26 + patches * 0.32 + 0.12;
   const c = sunRamp(t);
   // Towards the edge the disc glows red-orange instead of going dark.
-  return mix(c, [214, 58, 10], smooth(0.5, 1, 1 - z) * 0.65);
+  return mix(c, [238, 140, 18], smooth(0.5, 1, 1 - z) * 0.5);
 }
 
 /** Orbits are drawn as a flattened, slightly tilted ellipse so the system reads as seen from an angle. */
 const SQUASH = 0.36;
 const TILT = -0.2;
+const COS_TILT = Math.cos(TILT);
+const SIN_TILT = Math.sin(TILT);
 const FRAME_MS = 32;
-/** How much of its orbit each planet leaves behind (radians) and how many segments draw it. */
+/** How much of its orbit each planet leaves behind (radians) and the px between the dots that draw it. */
 const TRAIL_SPAN = 2.6;
-const TRAIL_STEPS = 90;
+const TRAIL_GAP = 1.8;
+/** Random numbers (position along the trail, sideways offset, size and brightness) shared by all trail grains. */
+const TRAIL_POOL = 1100;
+const TRAIL_SEEDS = Float32Array.from({ length: TRAIL_POOL * 3 }, Math.random);
+const TRAIL_COLORS: Record<Kind, string> = {
+  mercury: '#d2c8bc',
+  venus: '#f2dca8',
+  earth: '#8fc4ff',
+  mars: '#f29a70',
+  jupiter: '#f0d0a2',
+  saturn: '#f4e2aa',
+  uranus: '#a8f0f2',
+  neptune: '#82a8ff',
+};
+
+/** Saturn's ring: radius as a multiple of the planet's, and dot opacity, with a gap between the third and fourth. */
+const RING_BANDS: readonly (readonly [number, number])[] = [
+  [1.5, 0.4],
+  [1.65, 0.55],
+  [1.8, 0.5],
+  [2.1, 0.5],
+  [2.25, 0.4],
+  [2.4, 0.3],
+];
+
+interface Spark {
+  angle: number;
+  speed: number;
+  phase: number;
+  size: number;
+  /** How far from the sun's edge the grain gets, in sun radii. */
+  reach: number;
+}
+
+/** Embers: a halo of tiny grains that rise a little from the sun's edge, glow and die out, standing in for the corona. */
+const SPARKS: readonly Spark[] = Array.from({ length: 1100 }, () => ({
+  angle: Math.random() * 6.283,
+  speed: 0.04 + Math.random() * 0.1,
+  phase: Math.random(),
+  size: 0.28 + Math.random() * 0.4,
+  // Most embers stay close to the sun; a few drift much further out.
+  reach: 0.25 + Math.pow(Math.random(), 2.2) * 1.9,
+}));
+
+/** Colour of an ember by age: white-hot at the surface, cooling to red. */
+const WIND_HOT = '#fff0b0';
+const WIND_WARM = '#ffb04a';
+const WIND_COOL = '#ff5a28';
 
 interface Rock {
   angle: number;
   orbit: number;
   size: number;
   alpha: number;
+  /** Radians per second around the sun. */
+  speed: number;
+  color: string;
 }
 
 /** Asteroid belt between Mars and Jupiter. */
-const BELT: readonly Rock[] = Array.from({ length: 220 }, () => ({
+const BELT: readonly Rock[] = Array.from({ length: 650 }, () => ({
   angle: Math.random() * 6.283,
   orbit: 0.555 + Math.random() * 0.06 + (Math.random() - 0.5) * 0.02,
   size: 0.5 + Math.random() * 1.1,
   alpha: 0.35 + Math.random() * 0.5,
+  speed: 0.012,
+  color: '#b9ad9c',
 }));
 
-/** Solar system for the hero: faint orbits, eight planets turning around the sun. */
+/** Fine dust filling the whole system, each grain drifting at roughly the pace of the orbit it sits on. */
+const DUST: readonly Rock[] = Array.from({ length: 700 }, () => {
+  const orbit = 0.12 + Math.random() * 0.98;
+  return {
+    angle: Math.random() * 6.283,
+    orbit,
+    size: 0.3 + Math.random() * 0.55,
+    alpha: 0.18 + Math.random() * 0.4,
+    speed: 0.0224 / Math.pow(orbit, 1.5),
+    color: Math.random() < 0.25 ? '#e8b98a' : '#a9bfd8',
+  };
+});
+
+const ROCKS: readonly Rock[] = [...BELT, ...DUST];
+
+/** Solar system for the hero: dotted orbits, eight planets made of dots turning around a sun of dots. */
 @Component({
   selector: 'app-solar-system',
   template: `<canvas
@@ -219,7 +331,7 @@ export class SolarSystem {
   private last = 0;
   private active = false;
   private ready = false;
-  private sprites = new Map<Kind | 'sun', HTMLCanvasElement>();
+  private clouds = new Map<Kind | 'sun', Cloud>();
   private visible = true;
   private resizeTimer = 0;
   private readonly reduceMotion =
@@ -302,7 +414,7 @@ export class SolarSystem {
     canvas.width = Math.round(this.width * dpr);
     canvas.height = Math.round(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this.buildSprites();
+    this.buildClouds();
   }
 
   private geometry(): { cx: number; cy: number; reach: number; scale: number } {
@@ -316,42 +428,22 @@ export class SolarSystem {
     return { cx: width * 0.8, cy: width < 640 ? 100 : 130, reach, scale: reach / 300 };
   }
 
-  /** Surfaces never change, so each one is painted once into a small bitmap and only lit when drawn. */
-  private buildSprites(): void {
+  /** Surfaces never change, so every body is scattered into coloured dots once and only rotated and lit when drawn. */
+  private buildClouds(): void {
     const { scale } = this.geometry();
-    this.sprites.clear();
-    this.sprites.set('sun', this.sprite(SUN_SIZE * scale, sunSurface, 0.12));
+    this.clouds.clear();
+    this.clouds.set('sun', cloud(dotCount(SUN_SIZE * scale, SUN_SPACING), sunSurface));
     for (const p of PLANETS) {
-      this.sprites.set(p.kind, this.sprite(Math.max(2, p.size * scale), SURFACES[p.kind], 0.35));
+      this.clouds.set(p.kind, cloud(dotCount(p.size * scale, SPACING), SURFACES[p.kind]));
     }
   }
 
-  private sprite(radius: number, surface: (x: number, y: number, z: number) => Rgb, limb: number): HTMLCanvasElement {
-    const size = Math.max(8, Math.ceil(radius * 2 * SPRITE_SCALE));
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const c = canvas.getContext('2d')!;
-    const image = c.createImageData(size, size);
-    const R = size / 2;
-    for (let j = 0; j < size; j++) {
-      for (let i = 0; i < size; i++) {
-        const u = (i + 0.5 - R) / R;
-        const v = -(j + 0.5 - R) / R;
-        const d2 = u * u + v * v;
-        if (d2 > 1) continue;
-        const z = Math.sqrt(1 - d2);
-        const [r, g, b] = surface(u, v, z);
-        const k = 1 - limb + limb * Math.pow(z, 0.7);
-        const o = (j * size + i) * 4;
-        image.data[o] = r * k;
-        image.data[o + 1] = g * k;
-        image.data[o + 2] = b * k;
-        image.data[o + 3] = Math.min(1, (1 - Math.sqrt(d2)) * R) * 255;
-      }
-    }
-    c.putImageData(image, 0, 0);
-    return canvas;
+  private dot(x: number, y: number, r: number, alpha: number): void {
+    const { ctx } = this;
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 6.283);
+    ctx.fill();
   }
 
   /** Screen position of a point on an orbit: flattened by SQUASH and rotated by TILT around the sun. */
@@ -359,8 +451,8 @@ export class SolarSystem {
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius * SQUASH;
     return {
-      x: cx + x * Math.cos(TILT) - y * Math.sin(TILT),
-      y: cy + x * Math.sin(TILT) + y * Math.cos(TILT),
+      x: cx + x * COS_TILT - y * SIN_TILT,
+      y: cy + x * SIN_TILT + y * COS_TILT,
       behind: y < 0,
     };
   }
@@ -372,37 +464,35 @@ export class SolarSystem {
     const { cx, cy, reach, scale } = this.geometry();
     const seconds = this.reduceMotion ? 0 : t / 1000;
 
-    // Each orbit is only visible as a wake behind its planet, fading to nothing.
-    ctx.lineCap = 'butt';
-    for (const p of PLANETS) {
+    // Each orbit is only visible as a stream of dust behind its planet: grains are born at the planet,
+    // drift back along the orbit while spreading sideways, twinkle and fade out.
+    PLANETS.forEach((p, pi) => {
       const head = p.phase + (seconds / p.period) * 6.283;
-      let from = this.at(cx, cy, head, p.orbit * reach);
-      for (let k = 1; k <= TRAIL_STEPS; k++) {
-        const to = this.at(cx, cy, head - (k * TRAIL_SPAN) / TRAIL_STEPS, p.orbit * reach);
-        const fade = Math.pow(1 - k / TRAIL_STEPS, 1.6);
-        ctx.strokeStyle = `rgba(205,220,235,${0.42 * fade})`;
-        ctx.lineWidth = 0.4 + 1.1 * fade;
-        ctx.beginPath();
-        ctx.moveTo(from.x, from.y);
-        ctx.lineTo(to.x, to.y);
-        ctx.stroke();
-        from = to;
+      const radius = p.orbit * reach;
+      const count = Math.min(TRAIL_POOL, Math.round((radius * TRAIL_SPAN) / TRAIL_GAP));
+      ctx.fillStyle = TRAIL_COLORS[p.kind];
+      for (let k = 0; k < count; k++) {
+        const i = ((k + pi * 131) % TRAIL_POOL) * 3;
+        const u = Math.pow((TRAIL_SEEDS[i] + seconds * 0.02 * (0.6 + TRAIL_SEEDS[i + 2])) % 1, 1.35);
+        const w = TRAIL_SEEDS[i + 2];
+        const fade = Math.pow(1 - u, 1.1);
+        const side = (TRAIL_SEEDS[i + 1] - 0.5) * (1 + 9 * u) * scale;
+        const pos = this.at(cx, cy, head - u * TRAIL_SPAN, radius + side);
+        const twinkle = 0.65 + 0.35 * Math.sin(seconds * 3 + w * 40);
+        this.dot(pos.x, pos.y, (0.35 + 0.6 * w) * (0.55 + 0.6 * fade), Math.min(1, fade * (0.55 + 0.8 * w) * twinkle));
       }
-    }
-    ctx.lineCap = 'butt';
+    });
 
     const items: { behind: boolean; draw: () => void }[] = [];
 
-    for (const rock of BELT) {
-      const a = rock.angle + seconds * 0.012;
+    for (const rock of ROCKS) {
+      const a = rock.angle + seconds * rock.speed;
       const pos = this.at(cx, cy, a, rock.orbit * reach);
       items.push({
         behind: pos.behind,
         draw: () => {
-          ctx.globalAlpha = rock.alpha * 0.7;
-          ctx.fillStyle = '#b9ad9c';
-          ctx.fillRect(pos.x, pos.y, rock.size, rock.size);
-          ctx.globalAlpha = 1;
+          ctx.fillStyle = rock.color;
+          this.dot(pos.x, pos.y, rock.size * 0.62, rock.alpha);
         },
       });
     }
@@ -413,15 +503,13 @@ export class SolarSystem {
       items.push({
         behind: pos.behind,
         draw: () => {
-          this.planet(p, pos.x, pos.y, scale, cx, cy);
+          this.planet(p, pos.x, pos.y, scale, cx, cy, seconds);
           // The third planet carries a moon.
           if (index === 2) {
             const moon = a * 9 + 1;
             const mr = p.size * scale * 2.6;
-            ctx.fillStyle = '#b8b8b8';
-            ctx.beginPath();
-            ctx.arc(pos.x + Math.cos(moon) * mr, pos.y + Math.sin(moon) * mr * 0.6, Math.max(1, scale), 0, 6.283);
-            ctx.fill();
+            ctx.fillStyle = '#c4c4c4';
+            this.dot(pos.x + Math.cos(moon) * mr, pos.y + Math.sin(moon) * mr * 0.6, Math.max(1, scale * 0.9), 1);
           }
         },
       });
@@ -430,68 +518,89 @@ export class SolarSystem {
     items.filter((i) => i.behind).forEach((i) => i.draw());
     this.sun(cx, cy, scale, seconds);
     items.filter((i) => !i.behind).forEach((i) => i.draw());
+    ctx.globalAlpha = 1;
   }
 
+  /** Dense, additive dots that shimmer, with sparks drifting off the surface as the corona. */
   private sun(x: number, y: number, scale: number, seconds: number): void {
     const { ctx } = this;
     const r = SUN_SIZE * scale;
+    const c = this.clouds.get('sun')!;
+    const spin = seconds * 0.08;
+    const cs = Math.cos(spin);
+    const sn = Math.sin(spin);
 
-    // Soft corona, kept tight so the sun reads as a disc and not as a glow.
-    // The corona breathes slowly.
-    const reach = r * (4.5 + 0.35 * Math.sin(seconds * 1.1));
-    const corona = ctx.createRadialGradient(x, y, r * 0.9, x, y, reach);
-    corona.addColorStop(0, 'rgba(255,150,50,0.4)');
-    corona.addColorStop(0.3, 'rgba(255,110,30,0.12)');
-    corona.addColorStop(1, 'rgba(255,100,30,0)');
-    ctx.fillStyle = corona;
-    ctx.fillRect(x - reach, y - reach, reach * 2, reach * 2);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < c.n; i++) {
+      const wz = -c.x[i] * sn + c.z[i] * cs;
+      if (wz < 0) continue;
+      const wx = c.x[i] * cs + c.z[i] * sn;
+      const flicker = 0.7 + 0.3 * Math.sin(seconds * 2.2 + c.seed[i] * 6.283);
+      ctx.fillStyle = c.css[i];
+      this.dot(x + wx * r, y - c.y[i] * r, 0.9 + 0.4 * wz, (0.45 + 0.45 * Math.sqrt(wz)) * flicker);
+    }
 
-    ctx.drawImage(this.sprites.get('sun')!, x - r, y - r, r * 2, r * 2);
+    // Each ember fades in at the sun's edge, wanders slowly outwards with a little sway, and fades out.
+    for (const s of SPARKS) {
+      const life = (seconds * s.speed + s.phase) % 1;
+      const angle = s.angle + seconds * 0.015 + Math.sin(seconds * 0.7 + s.phase * 40) * 0.06;
+      const dist = r * (1.04 + life * s.reach);
+      const glow = Math.sin(life * Math.PI);
+      const twinkle = 0.7 + 0.3 * Math.sin(seconds * 4 + s.phase * 90);
+      ctx.fillStyle = life < 0.3 ? WIND_HOT : life < 0.6 ? WIND_WARM : WIND_COOL;
+      this.dot(x + Math.cos(angle) * dist, y + Math.sin(angle) * dist, s.size * Math.sqrt(scale), glow * twinkle * 0.9);
+    }
+    ctx.globalCompositeOperation = 'source-over';
   }
 
-  /** A lit sphere: bright on the side facing the sun, fading to near black on the far side. */
-  private planet(p: Planet, x: number, y: number, scale: number, sunX: number, sunY: number): void {
+  /** A sphere of dots: bright and full on the side facing the sun, sparse and faint on the far side. */
+  private planet(p: Planet, x: number, y: number, scale: number, sunX: number, sunY: number, seconds: number): void {
     const { ctx } = this;
-    const r = Math.max(2, p.size * scale);
+    const r = p.size * scale;
+    const c = this.clouds.get(p.kind)!;
+
+    // Light direction in sphere space (y up, z towards the viewer), leaning a little towards the viewer.
     const dx = sunX - x;
     const dy = sunY - y;
     const d = Math.hypot(dx, dy) || 1;
-    const lx = dx / d;
-    const ly = dy / d;
+    const ln = Math.hypot(d, 0.45 * d);
+    const lx = dx / ln;
+    const ly = -dy / ln;
+    const lz = (0.45 * d) / ln;
 
-    if (p.ring) this.ring(x, y, r, false);
+    if (p.ring) this.ring(x, y, r, false, seconds);
 
-    ctx.drawImage(this.sprites.get(p.kind)!, x - r, y - r, r * 2, r * 2);
+    const spin = p.phase + seconds * SPIN;
+    const cs = Math.cos(spin);
+    const sn = Math.sin(spin);
+    for (let i = 0; i < c.n; i++) {
+      const wz = -c.x[i] * sn + c.z[i] * cs;
+      if (wz < -0.05) continue;
+      const wx = c.x[i] * cs + c.z[i] * sn;
+      const lit = smooth(-0.3, 0.75, wx * lx + c.y[i] * ly + wz * lz);
+      ctx.fillStyle = c.css[i];
+      this.dot(x + wx * r, y - c.y[i] * r, DOT * (0.5 + 0.6 * lit), (0.1 + 0.9 * lit) * Math.min(1, (wz + 0.05) * 5));
+    }
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, 6.283);
-    ctx.clip();
-    const shade = ctx.createRadialGradient(x + lx * r * 0.55, y + ly * r * 0.55, r * 0.15, x + lx * r * 0.25, y + ly * r * 0.25, r * 1.6);
-    shade.addColorStop(0, 'rgba(0,0,0,0)');
-    shade.addColorStop(0.55, 'rgba(4,8,14,0.45)');
-    shade.addColorStop(1, 'rgba(2,4,8,0.92)');
-    ctx.fillStyle = shade;
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    ctx.restore();
-
-    if (p.ring) this.ring(x, y, r, true);
+    if (p.ring) this.ring(x, y, r, true, seconds);
   }
 
-  /** Saturn's ring, drawn in two halves so the planet passes in front of the far side. */
-  private ring(x: number, y: number, r: number, front: boolean): void {
+  /** Saturn's ring as dotted bands, drawn in two halves so the planet passes in front of the far side. */
+  private ring(x: number, y: number, r: number, front: boolean, seconds: number): void {
     const { ctx } = this;
-    const half = front ? [0, Math.PI] : [Math.PI, 6.283];
-    for (const [radius, alpha] of [
-      [2.35, 0.35],
-      [2.05, 0.6],
-      [1.75, 0.5],
-    ] as const) {
-      ctx.strokeStyle = `rgba(214,196,150,${alpha})`;
-      ctx.lineWidth = Math.max(1, r * 0.22);
-      ctx.beginPath();
-      ctx.ellipse(x, y, r * radius, r * radius * 0.32, TILT, half[0], half[1]);
-      ctx.stroke();
+    ctx.fillStyle = '#d6c496';
+    for (const [radius, alpha] of RING_BANDS) {
+      const rr = r * radius;
+      const count = Math.round((6.283 * rr) / 1.9);
+      const drift = seconds * 0.05 * (2.6 - radius);
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * 6.283 + drift;
+        const s = Math.sin(a);
+        if (s >= 0 !== front) continue;
+        const ex = Math.cos(a) * rr;
+        const ey = s * rr * 0.32;
+        this.dot(x + ex * COS_TILT - ey * SIN_TILT, y + ex * SIN_TILT + ey * COS_TILT, 0.8, alpha);
+      }
     }
   }
 }
