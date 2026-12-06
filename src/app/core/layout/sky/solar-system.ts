@@ -32,7 +32,7 @@ type Rgb = readonly [number, number, number];
 const SUN_SIZE = 15;
 /** Distance in px between neighbouring dots on a planet and on the sun, and the radius of a lit planet dot. */
 const SPACING = 2.1;
-const SUN_SPACING = 2.2;
+const SUN_SPACING = 1.7;
 const DOT = 0.9;
 /** Radians per second a planet turns on its axis. */
 const SPIN = 0.22;
@@ -211,10 +211,10 @@ function sunSurface(x: number, y: number, z: number): Rgb {
   const flow = fbm(x * 4.5 + w, y * 4.5 + w, z * 4.5 + w, 82, 5);
   const veins = 1 - Math.abs(2 * fbm(x * 8 + w, y * 8, z * 8 - w, 83, 4) - 1);
   const patches = smooth(0.5, 0.82, fbm(x * 2 + 4, y * 2, z * 2, 84, 3));
-  const t = smooth(0.25, 0.75, flow) * 0.62 + veins * 0.26 + patches * 0.32 + 0.12;
+  const t = smooth(0.25, 0.75, flow) * 0.62 + veins * 0.26 + patches * 0.32 - 0.05;
   const c = sunRamp(t);
   // Towards the edge the disc glows red-orange instead of going dark.
-  return mix(c, [238, 140, 18], smooth(0.5, 1, 1 - z) * 0.5);
+  return mix(c, [214, 58, 10], smooth(0.5, 1, 1 - z) * 0.65);
 }
 
 /** Orbits are drawn as a flattened, slightly tilted ellipse so the system reads as seen from an angle. */
@@ -537,7 +537,7 @@ export class SolarSystem {
       const wx = c.x[i] * cs + c.z[i] * sn;
       const flicker = 0.7 + 0.3 * Math.sin(seconds * 2.2 + c.seed[i] * 6.283);
       ctx.fillStyle = c.css[i];
-      this.dot(x + wx * r, y - c.y[i] * r, 0.9 + 0.4 * wz, (0.45 + 0.45 * Math.sqrt(wz)) * flicker);
+      this.dot(x + wx * r, y - c.y[i] * r, 1 + 0.45 * wz, (0.55 + 0.45 * Math.sqrt(wz)) * flicker);
     }
 
     // Each ember fades in at the sun's edge, wanders slowly outwards with a little sway, and fades out.
