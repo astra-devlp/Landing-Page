@@ -19,6 +19,25 @@ interface Layer {
   stars: Star[];
 }
 
+/** A grain of the Milky Way that twinkles live; the rest of the band is painted once. */
+interface Mote {
+  /** Position inside the particle bitmap: share of its width, and px from its top. */
+  fx: number;
+  cy: number;
+  color: string;
+  alpha: number;
+  phase: number;
+  speed: number;
+  size: number;
+}
+
+interface Milky {
+  bitmap: HTMLCanvasElement;
+  grain: HTMLCanvasElement;
+  height: number;
+  motes: Mote[];
+}
+
 interface Shooting {
   x: number;
   y: number;
@@ -49,6 +68,12 @@ const MILKY_FOLLOW = 0.05;
 const MILKY_DROP = 0.55;
 /** Empty margin above the painted band inside the bitmap, so its glow fades out instead of being cut by the edge. */
 const MILKY_PAD = 0.3;
+/** The soft gradient glow is only a faint backdrop for the particles. */
+const MILKY_GLOW = 0.35;
+/** Resolution of the particle bitmap, so every grain stays a crisp 1px dot. */
+const MILKY_SHARP = 1;
+/** Particles painted for a 1440x900 screen; other sizes scale with their area. */
+const MILKY_GRAINS = 12000;
 const FRAME_MS = 32;
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
@@ -82,7 +107,7 @@ export class Sky {
   private width = 0;
   private height = 0;
   private layers: Layer[] = [];
-  private milky: { bitmap: HTMLCanvasElement; grain: HTMLCanvasElement; height: number } | null = null;
+  private milky: Milky | null = null;
   private shooting: Shooting | null = null;
   private nextShooting = 0;
   private last = 0;
@@ -205,7 +230,7 @@ export class Sky {
    * The glow is painted at low resolution: stacking many faint layers in an 8-bit canvas leaves per-pixel noise,
    * and stretching a small bitmap smooths it out. The tiny stars go in a separate sharp bitmap.
    */
-  private buildMilky(): { bitmap: HTMLCanvasElement; grain: HTMLCanvasElement; height: number } {
+  private buildMilky(): Milky {
     const scale = 0.4;
     const bw = Math.ceil(this.width * scale);
     const pad = this.height * MILKY_PAD * scale;
@@ -233,7 +258,7 @@ export class Sky {
       // Site palette along the band: teal at the ends, accent orange in the middle, some blobs blended.
       const warm = Math.min(1, Math.max(0, core * 1.15 + rand(-0.3, 0.3)));
       const tint = `${Math.round(111 + (224 - 111) * warm)},${Math.round(184 + (121 - 184) * warm)},${Math.round(176 + (79 - 176) * warm)}`;
-      const a = rand(0.02, 0.05) * (0.5 + core);
+      const a = rand(0.02, 0.05) * (0.5 + core) * MILKY_GLOW;
       const x = p.x + off * 0.5;
       const y = p.y + off;
       const g = c.createRadialGradient(x, y, 0, x, y, radius);
@@ -252,51 +277,93 @@ export class Sky {
     ] as const) {
       const radius = 0.34 * this.height * scale;
       const g = c.createRadialGradient(x * bw, y * this.height * scale, 0, x * bw, y * this.height * scale, radius);
-      g.addColorStop(0, `rgba(${tint},0.085)`);
+      g.addColorStop(0, `rgba(${tint},${0.085 * MILKY_GLOW})`);
       g.addColorStop(1, `rgba(${tint},0)`);
       c.fillStyle = g;
       c.fillRect(x * bw - radius, y * this.height * scale - radius, radius * 2, radius * 2);
     }
 
-    // Dark dust lanes that cut across the band.
-    c.globalCompositeOperation = 'destination-out';
-    for (let i = 0; i < 46; i++) {
+    // Dark dust lanes that cut across the band; the particles below thin out in the same places.
+    const lanes = Array.from({ length: 46 }, () => {
       const p = line(rand(0.05, 0.95));
       const rx = rand(0.06, 0.2) * bw * 0.3;
-      const ry = rx * rand(0.12, 0.3);
+      return {
+        x: p.x + gauss() * spread * 0.6,
+        y: p.y + gauss() * spread * 0.7,
+        rx,
+        ry: rx * rand(0.12, 0.3),
+        rot: -0.62 + rand(-0.25, 0.25),
+        a: rand(0.06, 0.14),
+      };
+    });
+    c.globalCompositeOperation = 'destination-out';
+    for (const lane of lanes) {
       c.save();
-      c.translate(p.x + gauss() * spread * 0.6, p.y + gauss() * spread * 0.7);
-      c.rotate(-0.62 + rand(-0.25, 0.25));
-      c.scale(1, ry / rx);
-      const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
-      g.addColorStop(0, `rgba(0,0,0,${rand(0.06, 0.14)})`);
+      c.translate(lane.x, lane.y);
+      c.rotate(lane.rot);
+      c.scale(1, lane.ry / lane.rx);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, lane.rx);
+      g.addColorStop(0, `rgba(0,0,0,${lane.a})`);
       g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g;
-      c.fillRect(-rx, -rx, rx * 2, rx * 2);
+      c.fillRect(-lane.rx, -lane.rx, lane.rx * 2, lane.rx * 2);
       c.restore();
     }
 
-    // Many tiny stars packed inside the band, on their own sharp bitmap with the same footprint.
-    const sharp = 0.75;
+    // The band itself: thousands of tiny grains, densest and brightest along its core, on a sharp bitmap.
+    const k = MILKY_SHARP / scale;
     const grain = document.createElement('canvas');
-    grain.width = Math.ceil(this.width * sharp);
-    grain.height = Math.ceil(this.height * (1.5 + MILKY_PAD) * sharp);
+    grain.width = Math.ceil(this.width * MILKY_SHARP);
+    grain.height = Math.ceil(this.height * (1.5 + MILKY_PAD) * MILKY_SHARP);
     const g2 = grain.getContext('2d')!;
-    const gpad = this.height * MILKY_PAD * sharp;
-    const gspread = this.height * 0.1 * sharp;
-    for (let i = 0; i < 600; i++) {
+    const gpad = this.height * MILKY_PAD * MILKY_SHARP;
+    const count = Math.round(((this.width * this.height) / 1296000) * MILKY_GRAINS);
+    const motes: Mote[] = [];
+    for (let i = 0; i < count; i++) {
       const t = rand(-0.05, 1.05);
-      const x = t * grain.width + gauss() * gspread * 0.55;
-      const y =
-        (0.9 - t * 0.78) * this.height * sharp +
-        Math.sin(t * 3.2) * this.height * 0.05 * sharp +
-        gpad +
-        gauss() * gspread * 0.9;
-      g2.fillStyle = `rgba(255,255,255,${rand(0.1, 0.4)})`;
-      g2.fillRect(x, y, 1, 1);
+      const p = line(t);
+      // Most grains hug the centre line; a third form the wider, sparser halo.
+      const off = gauss() * spread * (Math.random() < 0.3 ? 2.2 : 0.9);
+      const x = p.x + off * 0.5;
+      const y = p.y + off;
+
+      let keep = 1;
+      for (const l of lanes) {
+        const dx = x - l.x;
+        const dy = y - l.y;
+        const u = dx * Math.cos(l.rot) + dy * Math.sin(l.rot);
+        const v = -dx * Math.sin(l.rot) + dy * Math.cos(l.rot);
+        keep *= 1 - Math.max(0, 1 - Math.hypot(u / l.rx, v / l.ry)) * Math.min(1, l.a * 6);
+      }
+      if (Math.random() > keep) continue;
+
+      const core = 1 - Math.min(1, Math.abs(t - 0.55) / 0.5);
+      const near = 1 - Math.min(1, Math.abs(off) / (spread * 2.5));
+      const warm = Math.min(1, Math.max(0, core * 1.15 + rand(-0.3, 0.3)));
+      const tint =
+        Math.random() < 0.15
+          ? '255,255,255'
+          : `${Math.round(111 + (224 - 111) * warm)},${Math.round(184 + (121 - 184) * warm)},${Math.round(176 + (79 - 176) * warm)}`;
+      const alpha = Math.min(1, rand(0.18, 0.75) * (0.3 + 0.7 * near) * (0.55 + 0.45 * core));
+      const size = Math.random() < 0.12 ? 1.5 : 1;
+
+      if (Math.random() < 0.06) {
+        motes.push({
+          fx: x / bw,
+          cy: y / scale + this.height * MILKY_PAD,
+          color: `rgb(${tint})`,
+          alpha: Math.min(1, alpha * 1.7),
+          phase: rand(0, 6.28),
+          speed: rand(0.0008, 0.004),
+          size,
+        });
+        continue;
+      }
+      g2.fillStyle = `rgba(${tint},${alpha})`;
+      g2.fillRect(x * k, y * k + gpad, size, size);
     }
 
-    return { bitmap, grain, height: bh / scale };
+    return { bitmap, grain, height: bh / scale, motes };
   }
 
   private draw(t: number): void {
@@ -314,6 +381,14 @@ export class Sky {
       ctx.drawImage(this.milky.bitmap, sway * 14 - 20, top, width + 40, this.milky.height);
       ctx.globalAlpha = 1;
       ctx.drawImage(this.milky.grain, sway * 22 - 30, top, width + 60, this.milky.height);
+      const left = sway * 22 - 30;
+      for (const m of this.milky.motes) {
+        const twinkle = this.reduceMotion ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * m.speed + m.phase));
+        ctx.globalAlpha = m.alpha * twinkle;
+        ctx.fillStyle = m.color;
+        ctx.fillRect(left + m.fx * (width + 60), top + m.cy, m.size, m.size);
+      }
+      ctx.globalAlpha = 1;
     }
 
     for (const layer of this.layers) {
