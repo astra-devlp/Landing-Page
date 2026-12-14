@@ -22,6 +22,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx ng test --watch=false
+      - name: Tipos de las funciones de Netlify
+        run: npm run typecheck:functions
       - name: Funciones de Netlify (chat de IA)
         run: npm run test:functions
       - run: npm run build

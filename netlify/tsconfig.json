@@ -1,0 +1,12 @@
+{
+  "//": "Verificación de tipos de las funciones de Netlify (chat de IA). Vitest no revisa tipos: npm run typecheck:functions.",
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"]
+  },
+  "include": ["functions/**/*.mts"]
+}
