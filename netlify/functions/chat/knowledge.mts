@@ -155,7 +155,8 @@ function catalog(copy: AppCopy) {
       incluye: project.features,
       ...(project.liveUrl && { url: project.liveUrl }),
     })),
-    funciones: copy.marquee.features,
+    // Las que la página muestra junto a cada producto; sin repetir.
+    funciones: [...new Set(copy.showcase.slides.flatMap((slide) => slide.features))],
     proceso: copy.process.steps.map((step, index) => ({
       paso: index + 1,
       nombre: step.title,

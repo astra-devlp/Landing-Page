@@ -26,7 +26,7 @@ describe('systemPrompt', () => {
 
   it('knows the real clients and the features announced on the page', () => {
     for (const client of CLIENTS) expect(prompt).toContain(client.href);
-    for (const feature of es.marquee.features) expect(prompt).toContain(feature);
+    for (const slide of es.showcase.slides) for (const feature of slide.features) expect(prompt).toContain(feature);
   });
 
   it('names the projects it may cite as proof, and only those', () => {
