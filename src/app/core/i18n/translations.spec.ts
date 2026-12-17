@@ -33,9 +33,12 @@ describe('TRANSLATIONS', () => {
     expect(keyPaths(TRANSLATIONS.es)).toEqual(TRANSLATION_KEYS);
   });
 
-  it.each(LANGS.map((option) => option.code))('has exactly the same keys in %s as in es', (lang) => {
-    expect([...keyPaths(TRANSLATIONS[lang])].sort()).toEqual([...TRANSLATION_KEYS].sort());
-  });
+  it.each(LANGS.map((option) => option.code))(
+    'has exactly the same keys in %s as in es',
+    (lang) => {
+      expect([...keyPaths(TRANSLATIONS[lang])].sort()).toEqual([...TRANSLATION_KEYS].sort());
+    },
+  );
 
   it('keeps the key order of en equal to es; pt only swaps hero.body and hero.catalogTitle', () => {
     expect(keyPaths(TRANSLATIONS.en)).toEqual(TRANSLATION_KEYS);

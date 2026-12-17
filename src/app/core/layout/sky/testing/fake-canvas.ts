@@ -32,7 +32,8 @@ const round = (value: unknown): unknown =>
 
 function describe(value: unknown): unknown {
   if (value instanceof HTMLCanvasElement) return `canvas ${value.width}x${value.height}`;
-  if (value && typeof value === 'object' && 'gradient' in value) return (value as { gradient: string }).gradient;
+  if (value && typeof value === 'object' && 'gradient' in value)
+    return (value as { gradient: string }).gradient;
   return round(value);
 }
 

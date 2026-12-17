@@ -90,13 +90,18 @@ describe('ChatWidget', () => {
     });
 
     it('sends the whole conversation, assistant replies included, on the next message', async () => {
-      const fetchMock = scriptFetch(reply({ reply: 'Primera respuesta' }), reply({ reply: 'Segunda' }));
+      const fetchMock = scriptFetch(
+        reply({ reply: 'Primera respuesta' }),
+        reply({ reply: 'Segunda' }),
+      );
       const { chat } = openChat();
 
       await chat.send('Hola');
       await chat.send('Cuánto cuesta');
 
-      const body = JSON.parse((fetchMock.mock.calls[1] as unknown as [string, RequestInit])[1].body as string);
+      const body = JSON.parse(
+        (fetchMock.mock.calls[1] as unknown as [string, RequestInit])[1].body as string,
+      );
       expect(body).toEqual({
         messages: [
           { role: 'user', content: 'Hola' },
@@ -113,7 +118,9 @@ describe('ChatWidget', () => {
 
       await chat.send('a'.repeat(1500));
 
-      const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+      const body = JSON.parse(
+        (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string,
+      );
       expect(body.messages[0].content).toHaveLength(1000);
     });
 
@@ -128,7 +135,10 @@ describe('ChatWidget', () => {
     });
 
     it('shows the generic error when the network fails', async () => {
-      vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('offline'))));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => Promise.reject(new TypeError('offline'))),
+      );
       const { chat } = openChat();
 
       await chat.send('Hola');

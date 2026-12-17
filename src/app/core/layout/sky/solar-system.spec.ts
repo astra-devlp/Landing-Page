@@ -18,7 +18,11 @@ describe('SolarSystem', () => {
 
   let log: unknown[][];
   let frames: FakeFrames;
-  let observer: { callback: IntersectionObserverCallback; observed: Element[]; disconnected: boolean };
+  let observer: {
+    callback: IntersectionObserverCallback;
+    observed: Element[];
+    disconnected: boolean;
+  };
 
   function setup({ reduce = false, wide = true } = {}) {
     log = [];
@@ -63,7 +67,10 @@ describe('SolarSystem', () => {
   const builds = () => log.filter(([, call]) => call === 'setTransform').length;
   const draws = () => log.filter(([, call]) => call === 'clearRect').length;
   const intersect = (isIntersecting: boolean) =>
-    observer.callback([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver);
+    observer.callback(
+      [{ isIntersecting } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    );
 
   afterEach(() => {
     vi.useRealTimers();

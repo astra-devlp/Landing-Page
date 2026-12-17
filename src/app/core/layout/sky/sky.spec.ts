@@ -28,7 +28,9 @@ describe('Sky', () => {
       width: 800,
       height: 600,
     } as DOMRect);
-    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (
+      this: HTMLCanvasElement,
+    ) {
       return fakeContext(`c${canvases++}`, log) as never;
     } as never);
 
@@ -38,8 +40,10 @@ describe('Sky', () => {
     return { fixture, canvas };
   }
 
-  const builds = () => log.filter(([name, call]) => name === 'c0' && call === 'setTransform').length;
-  const mainDraws = () => log.filter(([name, call]) => name === 'c0' && call === 'clearRect').length;
+  const builds = () =>
+    log.filter(([name, call]) => name === 'c0' && call === 'setTransform').length;
+  const mainDraws = () =>
+    log.filter(([name, call]) => name === 'c0' && call === 'clearRect').length;
 
   afterEach(() => {
     vi.useRealTimers();

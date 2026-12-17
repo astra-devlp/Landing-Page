@@ -1,4 +1,12 @@
-import { afterNextRender, DestroyRef, Directive, effect, ElementRef, inject, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  effect,
+  ElementRef,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { ThemeService } from '../../theme/theme.service';
 
 /** About 30 frames per second: plenty for slow drifting dots, and half the work of 60. */
