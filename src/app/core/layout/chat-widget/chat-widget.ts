@@ -13,16 +13,9 @@ import {
 import { I18nService } from '../../i18n/i18n.service';
 import { formatReply } from '../../../shared/utils/chat-format';
 import { whatsappUrl } from '../../../shared/utils/whatsapp';
+import { ChatApi, ChatTurn } from './chat-api.service';
 import { ChatService } from './chat.service';
 
-interface ChatTurn {
-  role: 'user' | 'assistant';
-  content: string;
-  /** How many characters of an assistant reply are visible while it types. */
-  shown?: number;
-}
-
-const CHAT_ENDPOINT = '/.netlify/functions/chat';
 const MAX_INPUT = 1000;
 const NUDGE_KEY = 'astra-chat-nudge-seen';
 const NUDGE_DELAY_MS = 20_000;
@@ -256,6 +249,7 @@ export class ChatWidget {
 
   protected readonly copy = () => this.i18n.copy().chat;
   private readonly chat = inject(ChatService);
+  private readonly api = inject(ChatApi);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly open = this.chat.open;
   protected readonly turns = signal<ChatTurn[]>([]);
@@ -342,7 +336,7 @@ export class ChatWidget {
     this.scrollToEnd();
 
     try {
-      const result = await this.ask();
+      const result = await this.api.ask(this.turns(), this.i18n.lang());
       if (result.reply) {
         this.reveal(result.reply);
       } else {
@@ -351,24 +345,6 @@ export class ChatWidget {
     } finally {
       this.loading.set(false);
       this.scrollToEnd();
-    }
-  }
-
-  /** One call to the chat function; the server already falls back across models. */
-  private async ask(): Promise<{ reply?: string; rateLimited?: boolean }> {
-    try {
-      const response = await fetch(CHAT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: this.turns(), lang: this.i18n.lang() }),
-      });
-      const data = (await response.json().catch(() => ({}))) as { reply?: string; error?: string };
-      if (response.ok && data.reply) {
-        return { reply: data.reply };
-      }
-      return { rateLimited: data.error === 'rate_limited' };
-    } catch {
-      return {};
     }
   }
 
