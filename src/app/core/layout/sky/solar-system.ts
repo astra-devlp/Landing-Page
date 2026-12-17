@@ -1,5 +1,5 @@
-import { afterNextRender, Component, DestroyRef, effect, ElementRef, inject, viewChild } from '@angular/core';
-import { ThemeService } from '../../theme/theme.service';
+import { Component } from '@angular/core';
+import { CanvasScene } from './canvas-scene';
 
 type Kind = 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune';
 
@@ -222,7 +222,6 @@ const SQUASH = 0.36;
 const TILT = -0.2;
 const COS_TILT = Math.cos(TILT);
 const SIN_TILT = Math.sin(TILT);
-const FRAME_MS = 32;
 /** How much of its orbit each planet leaves behind (radians) and the px between the dots that draw it. */
 const TRAIL_SPAN = 2.6;
 const TRAIL_GAP = 1.8;
@@ -319,101 +318,25 @@ const ROCKS: readonly Rock[] = [...BELT, ...DUST];
     aria-hidden="true"
   ></canvas>`,
 })
-export class SolarSystem {
-  protected readonly theme = inject(ThemeService);
-  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
-  private readonly destroyRef = inject(DestroyRef);
-
-  private ctx!: CanvasRenderingContext2D;
-  private width = 0;
-  private height = 0;
-  private frame = 0;
-  private last = 0;
-  private active = false;
-  private ready = false;
+export class SolarSystem extends CanvasScene {
   private clouds = new Map<Kind | 'sun', Cloud>();
   private visible = true;
-  private resizeTimer = 0;
-  private readonly reduceMotion =
-    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  constructor() {
-    afterNextRender(() => {
-      const canvas = this.canvas().nativeElement;
-      this.ready = true;
-      this.ctx = canvas.getContext('2d')!;
-      this.build();
-
-      const onResize = () => {
-        clearTimeout(this.resizeTimer);
-        this.resizeTimer = window.setTimeout(() => {
-          this.build();
-          this.sync();
-        }, 200);
-      };
-      const onVisibility = () => this.sync();
-      const observer = new IntersectionObserver(([entry]) => {
-        this.visible = entry.isIntersecting;
-        this.sync();
-      });
-      observer.observe(canvas);
-
-      addEventListener('resize', onResize);
-      document.addEventListener('visibilitychange', onVisibility);
-      this.destroyRef.onDestroy(() => {
-        this.stop();
-        observer.disconnect();
-        clearTimeout(this.resizeTimer);
-        removeEventListener('resize', onResize);
-        document.removeEventListener('visibilitychange', onVisibility);
-      });
-
+  /** Only animates while the hero is on screen. */
+  protected override listen(canvas: HTMLCanvasElement): () => void {
+    const observer = new IntersectionObserver(([entry]) => {
+      this.visible = entry.isIntersecting;
       this.sync();
     });
-
-    effect(() => {
-      this.theme.theme();
-      if (this.ready) this.sync();
-    });
+    observer.observe(canvas);
+    return () => observer.disconnect();
   }
 
-  private sync(): void {
-    const show = this.theme.theme() === 'dark' && this.visible && !document.hidden;
-    if (!show) return this.stop();
-    if (this.reduceMotion) {
-      cancelAnimationFrame(this.frame);
-      this.frame = requestAnimationFrame((t) => this.draw(t));
-      return;
-    }
-    if (!this.active) {
-      this.active = true;
-      this.frame = requestAnimationFrame(this.tick);
-    }
+  protected override canShow(): boolean {
+    return this.visible;
   }
 
-  private stop(): void {
-    this.active = false;
-    cancelAnimationFrame(this.frame);
-  }
-
-  private readonly tick = (t: number): void => {
-    if (!this.active) return;
-    if (t - this.last >= FRAME_MS) {
-      this.last = t;
-      this.draw(t);
-    }
-    this.frame = requestAnimationFrame(this.tick);
-  };
-
-  private build(): void {
-    const canvas = this.canvas().nativeElement;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const rect = canvas.getBoundingClientRect();
-    this.width = rect.width;
-    this.height = rect.height;
-    canvas.width = Math.round(this.width * dpr);
-    canvas.height = Math.round(this.height * dpr);
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  protected layout(): void {
     this.buildClouds();
   }
 
@@ -457,7 +380,7 @@ export class SolarSystem {
     };
   }
 
-  private draw(t: number): void {
+  protected draw(t: number): void {
     const { ctx, width, height } = this;
     ctx.clearRect(0, 0, width, height);
 

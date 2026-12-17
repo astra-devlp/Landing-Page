@@ -1,5 +1,5 @@
-import { afterNextRender, Component, DestroyRef, effect, ElementRef, inject, viewChild } from '@angular/core';
-import { ThemeService } from '../../theme/theme.service';
+import { Component } from '@angular/core';
+import { CanvasScene } from './canvas-scene';
 
 interface Star {
   x: number;
@@ -74,7 +74,6 @@ const MILKY_GLOW = 0.35;
 const MILKY_SHARP = 1;
 /** Particles painted for a 1440x900 screen; other sizes scale with their area. */
 const MILKY_GRAINS = 12000;
-const FRAME_MS = 32;
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
@@ -88,6 +87,46 @@ function pickColor(): string {
   return TEMPERATURES[2][0];
 }
 
+/** A dark dust lane across the Milky Way: a rotated ellipse centred at x, y. */
+interface Lane {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  rot: number;
+  a: number;
+}
+
+/** Erases the dust lanes from the glow bitmap. */
+function cutDustLanes(c: CanvasRenderingContext2D, lanes: readonly Lane[]): void {
+  c.globalCompositeOperation = 'destination-out';
+  for (const lane of lanes) {
+    c.save();
+    c.translate(lane.x, lane.y);
+    c.rotate(lane.rot);
+    c.scale(1, lane.ry / lane.rx);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, lane.rx);
+    g.addColorStop(0, `rgba(0,0,0,${lane.a})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g;
+    c.fillRect(-lane.rx, -lane.rx, lane.rx * 2, lane.rx * 2);
+    c.restore();
+  }
+}
+
+/** Chance (0..1) that a grain at x, y survives the dust lanes: grains thin out where the lanes are. */
+function dustKept(lanes: readonly Lane[], x: number, y: number): number {
+  let keep = 1;
+  for (const l of lanes) {
+    const dx = x - l.x;
+    const dy = y - l.y;
+    const u = dx * Math.cos(l.rot) + dy * Math.sin(l.rot);
+    const v = -dx * Math.sin(l.rot) + dy * Math.cos(l.rot);
+    keep *= 1 - Math.max(0, 1 - Math.hypot(u / l.rx, v / l.ry)) * Math.min(1, l.a * 6);
+  }
+  return keep;
+}
+
 /** Night sky behind the whole page: Milky Way, twinkling stars in three depths and the odd shooting star. */
 @Component({
   selector: 'app-sky',
@@ -98,103 +137,23 @@ function pickColor(): string {
     aria-hidden="true"
   ></canvas>`,
 })
-export class Sky {
-  protected readonly theme = inject(ThemeService);
-  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
-  private readonly destroyRef = inject(DestroyRef);
-
-  private ctx!: CanvasRenderingContext2D;
-  private width = 0;
-  private height = 0;
+export class Sky extends CanvasScene {
   private layers: Layer[] = [];
   private milky: Milky | null = null;
   private shooting: Shooting | null = null;
   private nextShooting = 0;
-  private last = 0;
-  private frame = 0;
-  private active = false;
-  private ready = false;
-  private resizeTimer = 0;
-  private readonly reduceMotion =
-    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  constructor() {
-    afterNextRender(() => {
-      this.ready = true;
-      this.ctx = this.canvas().nativeElement.getContext('2d')!;
-      this.build();
-
-      const onScroll = () => this.reduceMotion && this.requestStill();
-      const onResize = () => {
-        clearTimeout(this.resizeTimer);
-        this.resizeTimer = window.setTimeout(() => {
-          this.build();
-          this.sync();
-        }, 200);
-      };
-      const onVisibility = () => this.sync();
-
-      addEventListener('scroll', onScroll, { passive: true });
-      addEventListener('resize', onResize);
-      document.addEventListener('visibilitychange', onVisibility);
-      this.destroyRef.onDestroy(() => {
-        this.stop();
-        clearTimeout(this.resizeTimer);
-        removeEventListener('scroll', onScroll);
-        removeEventListener('resize', onResize);
-        document.removeEventListener('visibilitychange', onVisibility);
-      });
-
-      this.sync();
-    });
-
-    // The dark sky only makes sense on the dark theme; pause it on the light one.
-    effect(() => {
-      this.theme.theme();
-      if (this.ready) this.sync();
-    });
+  protected override listen(): () => void {
+    const onScroll = () => this.reduceMotion && this.requestStill();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
   }
 
-  private sync(): void {
-    const show = this.theme.theme() === 'dark' && !document.hidden;
-    if (!show) return this.stop();
-    if (this.reduceMotion) return this.requestStill();
-    if (!this.active) {
-      this.active = true;
-      this.nextShooting = performance.now() + 4000;
-      this.frame = requestAnimationFrame(this.tick);
-    }
+  protected override onStart(): void {
+    this.nextShooting = performance.now() + 4000;
   }
 
-  private stop(): void {
-    this.active = false;
-    cancelAnimationFrame(this.frame);
-  }
-
-  private requestStill(): void {
-    cancelAnimationFrame(this.frame);
-    this.frame = requestAnimationFrame((t) => this.draw(t));
-  }
-
-  private readonly tick = (t: number): void => {
-    if (!this.active) return;
-    if (t - this.last >= FRAME_MS) {
-      this.last = t;
-      this.draw(t);
-    }
-    this.frame = requestAnimationFrame(this.tick);
-  };
-
-  private build(): void {
-    const canvas = this.canvas().nativeElement;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const rect = canvas.getBoundingClientRect();
-    this.width = rect.width;
-    this.height = rect.height;
-    canvas.width = Math.round(this.width * dpr);
-    canvas.height = Math.round(this.height * dpr);
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+  protected layout(): void {
     const total = Math.round((this.width * this.height) / 2600);
     this.layers = LAYERS.map((layer) => ({
       f: layer.f,
@@ -284,7 +243,7 @@ export class Sky {
     }
 
     // Dark dust lanes that cut across the band; the particles below thin out in the same places.
-    const lanes = Array.from({ length: 46 }, () => {
+    const lanes: Lane[] = Array.from({ length: 46 }, () => {
       const p = line(rand(0.05, 0.95));
       const rx = rand(0.06, 0.2) * bw * 0.3;
       return {
@@ -296,19 +255,7 @@ export class Sky {
         a: rand(0.06, 0.14),
       };
     });
-    c.globalCompositeOperation = 'destination-out';
-    for (const lane of lanes) {
-      c.save();
-      c.translate(lane.x, lane.y);
-      c.rotate(lane.rot);
-      c.scale(1, lane.ry / lane.rx);
-      const g = c.createRadialGradient(0, 0, 0, 0, 0, lane.rx);
-      g.addColorStop(0, `rgba(0,0,0,${lane.a})`);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = g;
-      c.fillRect(-lane.rx, -lane.rx, lane.rx * 2, lane.rx * 2);
-      c.restore();
-    }
+    cutDustLanes(c, lanes);
 
     // The band itself: thousands of tiny grains, densest and brightest along its core, on a sharp bitmap.
     const k = MILKY_SHARP / scale;
@@ -327,15 +274,7 @@ export class Sky {
       const x = p.x + off * 0.5;
       const y = p.y + off;
 
-      let keep = 1;
-      for (const l of lanes) {
-        const dx = x - l.x;
-        const dy = y - l.y;
-        const u = dx * Math.cos(l.rot) + dy * Math.sin(l.rot);
-        const v = -dx * Math.sin(l.rot) + dy * Math.cos(l.rot);
-        keep *= 1 - Math.max(0, 1 - Math.hypot(u / l.rx, v / l.ry)) * Math.min(1, l.a * 6);
-      }
-      if (Math.random() > keep) continue;
+      if (Math.random() > dustKept(lanes, x, y)) continue;
 
       const core = 1 - Math.min(1, Math.abs(t - 0.55) / 0.5);
       const near = 1 - Math.min(1, Math.abs(off) / (spread * 2.5));
@@ -366,62 +305,71 @@ export class Sky {
     return { bitmap, grain, height: bh / scale, motes };
   }
 
-  private draw(t: number): void {
+  protected draw(t: number): void {
     const { ctx, width, height } = this;
     const scroll = window.scrollY;
     ctx.clearRect(0, 0, width, height);
 
     ctx.globalAlpha = 1;
-    if (this.milky) {
-      const top = height * (MILKY_DROP - MILKY_PAD) - scroll * MILKY_FOLLOW;
-      // Very slow sway and breathing; the sharp star dust drifts a bit further than the glow, which adds depth.
-      const sway = this.reduceMotion ? 0 : Math.sin(t / 9000);
-      const breath = this.reduceMotion ? 1 : 0.88 + 0.12 * Math.sin(t / 4500);
-      ctx.globalAlpha = breath;
-      ctx.drawImage(this.milky.bitmap, sway * 14 - 20, top, width + 40, this.milky.height);
-      ctx.globalAlpha = 1;
-      ctx.drawImage(this.milky.grain, sway * 22 - 30, top, width + 60, this.milky.height);
-      const left = sway * 22 - 30;
-      for (const m of this.milky.motes) {
-        const twinkle = this.reduceMotion ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * m.speed + m.phase));
-        ctx.globalAlpha = m.alpha * twinkle;
-        ctx.fillStyle = m.color;
-        ctx.fillRect(left + m.fx * (width + 60), top + m.cy, m.size, m.size);
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    for (const layer of this.layers) {
-      const offset = scroll * layer.f;
-      for (const s of layer.stars) {
-        const y = (((s.y - offset) % height) + height) % height;
-        const twinkle = this.reduceMotion ? 1 : 1 - s.amp * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-        ctx.globalAlpha = s.alpha * twinkle;
-        ctx.fillStyle = s.color;
-        if (s.r < 0.8) {
-          ctx.fillRect(s.x - s.r, y - s.r, s.r * 2, s.r * 2);
-        } else {
-          ctx.beginPath();
-          ctx.arc(s.x, y, s.r, 0, 6.283);
-          ctx.fill();
-        }
-        if (s.glint) {
-          const len = s.r * 6;
-          ctx.globalAlpha = s.alpha * twinkle * 0.45;
-          ctx.strokeStyle = s.color;
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(s.x - len, y);
-          ctx.lineTo(s.x + len, y);
-          ctx.moveTo(s.x, y - len);
-          ctx.lineTo(s.x, y + len);
-          ctx.stroke();
-        }
-      }
-    }
+    if (this.milky) this.drawMilky(this.milky, t, scroll);
+    for (const layer of this.layers) this.drawLayer(layer, t, scroll);
 
     ctx.globalAlpha = 1;
     if (!this.reduceMotion) this.drawShooting(t);
+  }
+
+  private drawMilky(milky: Milky, t: number, scroll: number): void {
+    const { ctx, width, height } = this;
+    const top = height * (MILKY_DROP - MILKY_PAD) - scroll * MILKY_FOLLOW;
+    // Very slow sway and breathing; the sharp star dust drifts a bit further than the glow, which adds depth.
+    const sway = this.reduceMotion ? 0 : Math.sin(t / 9000);
+    const breath = this.reduceMotion ? 1 : 0.88 + 0.12 * Math.sin(t / 4500);
+    ctx.globalAlpha = breath;
+    ctx.drawImage(milky.bitmap, sway * 14 - 20, top, width + 40, milky.height);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(milky.grain, sway * 22 - 30, top, width + 60, milky.height);
+    const left = sway * 22 - 30;
+    for (const m of milky.motes) {
+      const twinkle = this.reduceMotion ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * m.speed + m.phase));
+      ctx.globalAlpha = m.alpha * twinkle;
+      ctx.fillStyle = m.color;
+      ctx.fillRect(left + m.fx * (width + 60), top + m.cy, m.size, m.size);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  private drawLayer(layer: Layer, t: number, scroll: number): void {
+    const { ctx, height } = this;
+    const offset = scroll * layer.f;
+    for (const s of layer.stars) {
+      const y = (((s.y - offset) % height) + height) % height;
+      const twinkle = this.reduceMotion ? 1 : 1 - s.amp * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      ctx.globalAlpha = s.alpha * twinkle;
+      ctx.fillStyle = s.color;
+      if (s.r < 0.8) {
+        ctx.fillRect(s.x - s.r, y - s.r, s.r * 2, s.r * 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(s.x, y, s.r, 0, 6.283);
+        ctx.fill();
+      }
+      if (s.glint) this.drawGlint(s, y, twinkle);
+    }
+  }
+
+  /** Diffraction spikes: a faint cross through one of the brightest stars. */
+  private drawGlint(s: Star, y: number, twinkle: number): void {
+    const { ctx } = this;
+    const len = s.r * 6;
+    ctx.globalAlpha = s.alpha * twinkle * 0.45;
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(s.x - len, y);
+    ctx.lineTo(s.x + len, y);
+    ctx.moveTo(s.x, y - len);
+    ctx.lineTo(s.x, y + len);
+    ctx.stroke();
   }
 
   private drawShooting(t: number): void {
