@@ -15,7 +15,7 @@ Stack: Angular 21 (componentes standalone, plantillas `.html` por componente) + 
 | Reset base, scroll suave, `scroll-padding-top`, zoom en pantallas grandes, scrollbar oculta | `src/styles.scss` |
 | Carga de fuentes (Google Fonts) y `<body>` base | `src/index.html` |
 | Cambio de tema (clase `dark`/`light` en `<html>`, clave `astra-theme` en localStorage) | `src/app/core/theme/theme.service.ts` |
-| Textos de la UI en es / en / pt | `src/app/core/i18n/translations.ts` y tipos en `src/app/core/i18n/i18n.models.ts` |
+| Textos de la UI en es / en / pt | `src/app/core/i18n/copy/` (un archivo por sección, los tres idiomas juntos), reunidos en `src/app/core/i18n/translations.ts`; tipos en `src/app/core/i18n/i18n.models.ts` |
 | Enlaces de WhatsApp (`whatsappUrl`, número `573148281480`) | `src/app/shared/utils/whatsapp.ts` |
 | Cascarón de la app (header, main, footer, chat, barra móvil) | `src/app/app.html` |
 | Orden de secciones de la home | `src/app/features/inicio/inicio.html` y `inicio.ts` |
@@ -296,7 +296,7 @@ Criterios: diseñar primero el apilado móvil; en móvil se reorganiza (no solo 
 - **Semántica:** un solo H1 (hero); iconos decorativos con `aria-hidden="true"`; enlaces repetidos ("Cotizar") llevan `<span class="sr-only">` con el nombre del servicio; la demo del hero es `aria-hidden` dentro de una `figure` con `aria-label`.
 - **Movimiento reducido:** `Reveal` omite la animación si `prefers-reduced-motion`; el hero muestra la conversación completa sin reproducirla; la rotación automática de demos de IA no arranca; las animaciones de `tailwind.css` se usan con `motion-safe:`.
 - **Rendimiento:** sin dependencias nuevas; imágenes de proyecto con `loading="lazy"`; iconos y fuentes por Google Fonts con `preconnect`; no hay canvas ni bucles de animación de fondo (se eliminó el campo de estrellas). `styles.css` de producción pesa ≈ 48 kB (≈ 8 kB transferidos).
-- **Imágenes:** siempre con `alt` descriptivo (los textos viven en `translations.ts` → `projects.items[].imageAlt`). Mantener las proporciones definidas (`aspect-[5/4]`, `aspect-[16/10]`).
+- **Imágenes:** siempre con `alt` descriptivo (los textos viven en `i18n/copy/projects.ts` → `projects.items[].imageAlt`). Mantener las proporciones definidas (`aspect-[5/4]`, `aspect-[16/10]`).
 
 ---
 
@@ -310,7 +310,7 @@ Criterios: diseñar primero el apilado móvil; en móvil se reorganiza (no solo 
 - Colores nuevos, fuentes nuevas, radios o sombras nuevas sin justificación. Usar tokens; si hace falta un color, definirlo primero en `@theme` (y su par claro en `html.light`).
 - Colores fijos (`#hex`, `text-white`) para fondos o textos que deban cambiar con el tema.
 - Inventar clientes, testimonios, cifras o logos; presentar una demostración como producto real; mezclar "cliente real" con "solución ofrecida".
-- Textos fijos en español dentro de plantillas: todo texto visible va a `translations.ts` en es, en y pt.
+- Textos fijos en español dentro de plantillas: todo texto visible va a su archivo de `src/app/core/i18n/copy/` en es, en y pt.
 - Animar cada sección al entrar en pantalla o añadir movimiento continuo sin función.
 - Crear un componente nuevo para algo que ya resuelven `btn-brand`, `link-quiet`, las filas de contenido o los paneles.
 
