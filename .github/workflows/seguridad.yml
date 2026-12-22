@@ -40,3 +40,17 @@ jobs:
       - name: Buscar secretos en el historial
         # --redact: el log de Actions nunca muestra el valor encontrado. Falsos positivos revisados en .gitleaksignore.
         run: '"$RUNNER_TEMP/gitleaks" git . --redact --no-banner --verbose --exit-code 1'
+
+  auditoria-npm:
+    name: Auditoría de dependencias (npm audit)
+    # Solo la corrida semanal y la manual: una CVE nueva no debe bloquear un PR que no tocó dependencias.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Lee package-lock.json (Angular y las funciones de Netlify comparten el package.json raíz); no instala nada.
+      - run: npm audit --omit=dev --audit-level=high
