@@ -92,7 +92,7 @@ def regressions(baseline: dict, crap: dict[str, float], dry: list[tuple[str, str
             crossed = " (límite 10)" if old < CRAP_LIMIT else ""
             found.append(f"CRAP empeoró: {key} {old:.1f} → {score:.1f}{crossed}")
     known_dry = {tuple(pair) for pair in baseline.get("dry", [])}
-    found += [f"Duplicación nueva (≥ {DRY_LIMIT:g}): {a} ↔ {b}" for a, b in dry if tuple((a, b)) not in known_dry]
+    found += [f"Duplicación nueva (≥ {DRY_LIMIT:g}): {a} ↔ {b}" for a, b in dry if (a, b) not in known_dry]
     return found
 
 
