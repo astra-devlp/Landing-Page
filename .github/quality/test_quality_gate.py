@@ -2,7 +2,6 @@
 import json
 
 import pytest
-
 import quality_gate as gate
 
 CRAP_EDN = """{:entries [
