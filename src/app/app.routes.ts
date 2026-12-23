@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { DIAGNOSTICO_PATH } from './features/diagnostico/diagnostico.models';
 import { LEGAL_PATHS } from './shared/data/legal';
 import { SERVICE_PAGE_PATHS } from './shared/data/service-pages';
 
@@ -29,6 +30,10 @@ export const routes: Routes = [
   {
     path: LEGAL_PATHS.requests,
     loadComponent: () => import('./features/legal/tus-datos').then((m) => m.TusDatos),
+  },
+  {
+    path: `${DIAGNOSTICO_PATH}/:codigo`,
+    loadComponent: () => import('./features/diagnostico/diagnostico').then((m) => m.Diagnostico),
   },
   { path: '**', redirectTo: '' },
 ];
