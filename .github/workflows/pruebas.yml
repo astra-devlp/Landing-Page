@@ -27,3 +27,27 @@ jobs:
       - name: Funciones de Netlify (chat de IA)
         run: npm run test:functions
       - run: npm run build
+      # Calidad: complejidad (crapper, sin cobertura) y duplicación (dryer). Falla solo si empeora frente a
+      # .github/quality/baseline.json; la deuda vieja no falla. Ver .github/quality/README.md.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Calidad (complejidad y duplicación) frente a la línea base
+        run: |
+          pip install -q pytest "crapper @ git+https://github.com/unclebob/crapper@${CRAPPER_SHA}" "dryer @ git+https://github.com/unclebob/dryer@${DRYER_SHA}"
+          python -m pytest -q -p no:cacheprovider .github/quality
+          mkdir -p .metrics
+          crapper --no-coverage src netlify scripts > .metrics/crap.txt
+          dryer --threshold 0.8 src netlify scripts > .metrics/dry.txt
+          python .github/quality/quality_gate.py
+        env:
+          CRAPPER_SHA: c757ec79a6c15dc815238bbd9c2f4601eb54d3cc
+          DRYER_SHA: 66ff6d21a42c04afcad89c78a80066176d1294b0
+      - name: Reporte de calidad
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calidad-landing
+          path: .metrics/
+          retention-days: 14
+          if-no-files-found: ignore

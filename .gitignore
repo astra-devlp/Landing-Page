@@ -54,3 +54,6 @@ Thumbs.db
 # Local tooling of each developer (Claude Code launch configs, settings)
 .claude/*
 !.claude/skills/
+
+# Python de la compuerta de calidad (.github/quality)
+__pycache__/
