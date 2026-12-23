@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "dev": "netlify dev",
+    "prebuild": "node scripts/write-environment.mjs",
     "build": "ng build",
     "postbuild": "node scripts/postbuild-seo.mjs",
     "watch": "ng build --watch --configuration development",
